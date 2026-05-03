@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+
+{% block title %}Step {{ lesson.id }}: {{ lesson.title }} | DevLearn{% endblock %}
+
+{% block content %}
+<div class="lesson-page">
+
+  <!-- 進捗バー -->
+  <div class="lesson-progress-bar">
+    <div class="lesson-progress-fill" style="width: {{ (lesson.id / total * 100) | int }}%"></div>
+  </div>
+
+  <!-- ヘッダー -->
+  <div class="lesson-header">
+    <div class="lesson-meta-row">
+      <span class="lesson-step-badge">Step {{ lesson.id }} / {{ total }}</span>
+      <span class="lesson-badge badge-{{ lesson.category }}">{{ lesson.category }}</span>
+      <span class="lesson-time-badge">&#9201; 約{{ lesson.estimated_minutes }}分</span>
+    </div>
+    <h1 class="lesson-title">{{ lesson.title }}</h1>
+    <p class="lesson-subtitle">{{ lesson.subtitle }}</p>
+  </div>
+
+  <div class="lesson-body">
+    <div class="lesson-main">
+
+      <!-- 学習目標 -->
+      <section class="lesson-section">
+        <h2 class="section-heading">&#127919; このステップで学ぶこと</h2>
+        <ul class="goal-list">
+          {% for goal in lesson.learning_goals %}
+          <li class="goal-item">{{ goal }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <!-- 説明 -->
+      <section class="lesson-section">
+        <h2 class="section-heading">&#128214; 概要</h2>
+        <p class="lesson-description">{{ lesson.description }}</p>
+      </section>
+
+      <!-- 手順 -->
+      {% if lesson.steps %}
+      <section class="lesson-section">
+        <h2 class="section-heading">&#128295; 実装手順</h2>
+        <div class="steps-list">
+          {% set where_labels = {"terminal": "🖥️ ターミナル", "editor": "📝 VS Code", "browser": "🌐 ブラウザ確認"} %}
+          {% for step in lesson.steps %}
+          <div class="step-item{% if step.type == 'terminal' %} step-has-terminal{% endif %}" id="step-{{ step.step }}">
+            <div class="step-header">
+              <span class="step-num">{{ step.step }}</span>
+              <h3 class="step-title">{{ step.title }}</h3>
+              {% if step.where %}
+              <span class="where-badge where-{{ step.where }}">{{ where_labels.get(step.where, step.where) }}</span>
+              {% endif %}
+            </div>
+
+            {% if step.why %}
+            <details class="why-panel">
+              <summary class="why-summary">&#128161; なぜこれをするの？</summary>
+              <p class="why-text">{{ step.why }}</p>
+            </details>
+            {% endif %}
+
+            <p class="step-desc">{{ step.description }}</p>
+
+            {% if step.type == 'terminal' %}
+            <!-- ターミナルシミュレーター -->
+            <div class="terminal-sim" id="terminal-sim-{{ step.step }}">
+              <div class="terminal-titlebar">
+                <span class="terminal-dot dot-red"></span>
+                <span class="terminal-dot dot-yellow"></span>
+                <span class="terminal-dot dot-green"></span>
+                <span class="terminal-title-text">ターミナル練習</span>
+                <button class="terminal-answer-btn" onclick="showTerminalAnswer({{ step.step }})">答えを見る</button>
+              </div>
+              <div class="terminal-answer-hint hidden" id="terminal-answer-{{ step.step }}"></div>
+              <div class="terminal-body" id="terminal-body-{{ step.step }}">
+                <div class="terminal-output" id="terminal-output-{{ step.step }}"></div>
+                <div class="terminal-input-row" id="terminal-input-row-{{ step.step }}">
+                  <span class="terminal-prompt">$ </span>
+                  <input type="text" class="terminal-input" id="terminal-input-{{ step.step }}"
+                         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                         placeholder="コマンドを入力してEnterを押す">
+                </div>
+              </div>
+            </div>
+            {% elif step.code %}
+            <div class="code-block-wrapper">
+              <button class="copy-btn" onclick="copyCode(this)">コピー</button>
+              <pre class="code-block"><code>{{ step.code }}</code></pre>
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- ヒント -->
+      {% if lesson.hints %}
+      <section class="lesson-section">
+        <details class="hints-details">
+          <summary class="hints-summary">&#128161; ヒントを見る（{{ lesson.hints | length }}件）</summary>
+          <ul class="hints-list">
+            {% for hint in lesson.hints %}
+            <li class="hint-item">{{ hint }}</li>
+            {% endfor %}
+          </ul>
+        </details>
+      </section>
+      {% endif %}
+
+      <!-- 確認項目 -->
+      <section class="lesson-section">
+        <h2 class="section-heading">&#9989; 完了チェックリスト</h2>
+        <p class="check-intro">すべてにチェックが入ったら完了です。</p>
+        <ul class="check-list" id="check-list-{{ lesson.id }}">
+          {% for item in lesson.check_items %}
+          <li class="check-item" data-index="{{ loop.index0 }}">
+            <label class="check-label">
+              <input type="checkbox" class="check-box" onchange="updateChecks({{ lesson.id }})">
+              <span class="check-text">{{ item }}</span>
+            </label>
+          </li>
+          {% endfor %}
+        </ul>
+        <button class="btn btn-success btn-complete" id="complete-btn" onclick="markComplete({{ lesson.id }})" disabled>
+          &#10003; このステップを完了にする
+        </button>
+      </section>
+
+    </div>
+
+    <!-- サイドバー -->
+    <aside class="lesson-sidebar">
+
+      <!-- 関連用語 -->
+      {% if terms %}
+      <div class="sidebar-card">
+        <h3 class="sidebar-heading">&#128218; このステップの用語</h3>
+        <ul class="term-chips">
+          {% for key, term in terms.items() %}
+          <li>
+            <button class="term-chip" data-term-id="{{ key }}" onclick="showTerm('{{ key }}')">
+              {{ term.term }}
+            </button>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- プロンプト補助 -->
+      {% if prompt %}
+      <div class="sidebar-card">
+        <h3 class="sidebar-heading">&#128172; Claude Codeへの指示文</h3>
+        <p class="sidebar-desc">{{ prompt.goal }}</p>
+        <a href="/prompts/{{ prompt.id }}" class="btn btn-outline btn-block">プロンプトを見る</a>
+      </div>
+      {% endif %}
+
+      <!-- エラー解説 -->
+      {% if errors %}
+      <div class="sidebar-card">
+        <h3 class="sidebar-heading">&#9888; よくあるエラー</h3>
+        <ul class="error-link-list">
+          {% for error in errors %}
+          <li>
+            <a href="/errors/{{ error.id }}" class="error-link">
+              <span class="error-link-name">{{ error.display_name }}</span>
+              <span class="error-link-type">{{ error.error_type }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- ナビゲーション -->
+      <div class="sidebar-card nav-card">
+        <h3 class="sidebar-heading">&#128196; ナビゲーション</h3>
+        <div class="lesson-nav">
+          {% if prev_lesson %}
+          <a href="/lesson/{{ prev_lesson.id }}" class="btn btn-ghost btn-block nav-prev">
+            &larr; Step {{ prev_lesson.id }}: {{ prev_lesson.title }}
+          </a>
+          {% endif %}
+          {% if next_lesson %}
+          <a href="/lesson/{{ next_lesson.id }}" class="btn btn-primary btn-block nav-next" id="next-btn">
+            Step {{ next_lesson.id }}: {{ next_lesson.title }} &rarr;
+          </a>
+          {% else %}
+          <a href="/" class="btn btn-success btn-block">
+            &#127881; 全ステップ完了！ホームへ
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const lessonId = {{ lesson.id }};
+  const totalChecks = {{ lesson.check_items | length }};
+
+  // ターミナルシミュレーター用データ
+  const terminalData = {
+    {% for step in lesson.steps %}{% if step.type == 'terminal' %}
+    "{{ step.step }}": {{ step.terminal | tojson }},
+    {% endif %}{% endfor %}
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    restoreChecks();
+    trackLesson(lessonId);
+    initTerminals();
+  });
+
+  function restoreChecks() {
+    const progress = JSON.parse(localStorage.getItem('devlearn_progress') || '{}');
+    const checks = (progress.lesson_checks || {})[lessonId] || [];
+    const boxes = document.querySelectorAll('.check-box');
+    checks.forEach(function(i) {
+      if (boxes[i]) boxes[i].checked = true;
+    });
+    updateChecks(lessonId);
+  }
+
+  function updateChecks(id) {
+    const boxes = document.querySelectorAll('.check-box');
+    const checked = Array.from(boxes).map((b, i) => b.checked ? i : null).filter(i => i !== null);
+    const progress = JSON.parse(localStorage.getItem('devlearn_progress') || '{}');
+    if (!progress.lesson_checks) progress.lesson_checks = {};
+    progress.lesson_checks[id] = checked;
+    localStorage.setItem('devlearn_progress', JSON.stringify(progress));
+
+    const btn = document.getElementById('complete-btn');
+    if (btn) btn.disabled = checked.length < totalChecks;
+  }
+
+  function markComplete(id) {
+    const progress = JSON.parse(localStorage.getItem('devlearn_progress') || '{}');
+    if (!progress.completed_lessons) progress.completed_lessons = [];
+    if (!progress.completed_lessons.includes(id)) {
+      progress.completed_lessons.push(id);
+    }
+    localStorage.setItem('devlearn_progress', JSON.stringify(progress));
+    const btn = document.getElementById('complete-btn');
+    if (btn) {
+      btn.textContent = '✓ 完了済み';
+      btn.classList.add('btn-done');
+      btn.disabled = true;
+    }
+    const nextBtn = document.getElementById('next-btn');
+    if (nextBtn) nextBtn.classList.add('pulse');
+  }
+
+  function trackLesson(id) {
+    const progress = JSON.parse(localStorage.getItem('devlearn_progress') || '{}');
+    if (!progress.viewed_lessons) progress.viewed_lessons = [];
+    if (!progress.viewed_lessons.includes(id)) {
+      progress.viewed_lessons.push(id);
+    }
+    if (progress.completed_lessons && progress.completed_lessons.includes(id)) {
+      const btn = document.getElementById('complete-btn');
+      if (btn) {
+        btn.textContent = '✓ 完了済み';
+        btn.classList.add('btn-done');
+        btn.disabled = true;
+      }
+    }
+    localStorage.setItem('devlearn_progress', JSON.stringify(progress));
+  }
+
+  function copyCode(btn) {
+    const code = btn.nextElementSibling.textContent;
+    navigator.clipboard.writeText(code).then(function() {
+      btn.textContent = 'コピー済み！';
+      setTimeout(function() { btn.textContent = 'コピー'; }, 2000);
+    });
+  }
+
+  function initTerminals() {
+    Object.entries(terminalData).forEach(function([stepNum, data]) {
+      initTerminalSim(parseInt(stepNum), data);
+    });
+  }
+</script>
+{% endblock %}

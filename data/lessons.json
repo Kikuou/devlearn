@@ -1,0 +1,584 @@
+[
+  {
+    "id": 0,
+    "title": "開発環境を準備する",
+    "subtitle": "Python・VS Code・ターミナルの基本操作",
+    "category": "環境構築",
+    "estimated_minutes": 20,
+    "description": "Webアプリを作るための道具を揃えます。ターミナルの使い方を学び、Pythonがインストールされていることを確認して、Flaskを使える状態にします。",
+    "learning_goals": [
+      "ターミナル（コマンドライン）の基本操作を知る",
+      "Pythonがインストールされていることを確認する",
+      "pip（Pythonのパッケージ管理ツール）でFlaskをインストールする",
+      "VS Codeでプロジェクトフォルダを開く方法を知る"
+    ],
+    "terms": ["python", "pip"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "terminal",
+        "title": "Pythonのバージョンを確認する",
+        "why": "Pythonが正しくインストールされているか確認します。このコマンドが動けば、PythonでFlaskを使う準備ができています。バージョンが「3.x.x」と表示されればOKです。",
+        "description": "ターミナルを開いて、以下のコマンドを入力してEnterを押してください。",
+        "type": "terminal",
+        "terminal": {
+          "expected": ["python --version", "python3 --version"],
+          "success_output": "Python 3.11.0",
+          "success_message": "Pythonがインストールされています！次のステップへ進みましょう。",
+          "mistakes": {
+            "python version": "オプションは「--version」（ハイフン2つ）です。「python --version」と入力してください。",
+            "python -version": "ハイフンが1つ足りません。「--version」（ハイフン2つ）と入力してください。",
+            "python -v": "「-v」は詳細ログモードです。バージョン確認は「python --version」です。",
+            "python3": "「--version」を追加してください：「python3 --version」",
+            "version": "コマンドの先頭に「python」が必要です。「python --version」と入力してください。"
+          }
+        }
+      },
+      {
+        "step": 2,
+        "where": "terminal",
+        "title": "Flaskをインストールする",
+        "why": "pipはPythonの「パッケージ管理ツール」です。パッケージとは便利な機能を追加するための部品です。「pip install flask」とすることで、Flaskをインターネットからダウンロードしてインストールします。一度だけ実行すれば、次回からは不要です。",
+        "description": "以下のコマンドでFlaskをインストールします。インターネット接続が必要です。",
+        "type": "terminal",
+        "terminal": {
+          "expected": ["pip install flask", "pip3 install flask"],
+          "success_output": "Collecting flask\n  Downloading flask-3.0.0-py3-none-any.whl (101 kB)\nSuccessfully installed flask-3.0.0 Werkzeug-3.0.0",
+          "success_message": "Flaskのインストール完了です！これでFlaskを使ったWebアプリが作れます。",
+          "mistakes": {
+            "pip install Flask": "ほぼ正解ですが、慣習的に小文字の「flask」を使います。「pip install flask」と入力してください。",
+            "pip install": "インストールするパッケージ名が必要です。「pip install flask」と入力してください。",
+            "install flask": "コマンドの先頭に「pip」が必要です。「pip install flask」と入力してください。",
+            "python install flask": "Pythonのパッケージインストールは「pip」コマンドを使います。「pip install flask」と入力してください。",
+            "pip flask": "「install」が必要です。「pip install flask」と入力してください。"
+          }
+        }
+      },
+      {
+        "step": 3,
+        "where": "terminal",
+        "title": "プロジェクトフォルダを作る",
+        "why": "アプリのすべてのファイルを入れる専用フォルダを作ります。「mkdir」は「make directory（ディレクトリを作る）」の略で、ターミナルでフォルダを作るコマンドです。フォルダ名にスペースや日本語は使わないようにしましょう。",
+        "description": "アプリのファイルを入れるフォルダを作ります。",
+        "type": "terminal",
+        "terminal": {
+          "expected": ["mkdir myapp", "mkdir my_app", "mkdir webapp", "mkdir my-app"],
+          "success_output": "",
+          "success_message": "フォルダが作成されました！次は実際のターミナルで「cd myapp」と入力してそのフォルダに移動してから作業を進めましょう。",
+          "mistakes": {
+            "mkdir": "フォルダ名が必要です。例：「mkdir myapp」",
+            "md myapp": "macOS/Linuxでは「mkdir」を使います。「mkdir myapp」と入力してください。",
+            "create myapp": "「create」はターミナルコマンドではありません。「mkdir myapp」と入力してください。",
+            "new myapp": "「new」はターミナルコマンドではありません。「mkdir myapp」と入力してください。",
+            "touch myapp": "「touch」はファイル作成コマンドです。フォルダ作成は「mkdir myapp」を使います。"
+          }
+        }
+      },
+      {
+        "step": 4,
+        "where": "editor",
+        "title": "VS Codeでフォルダを開く",
+        "why": "VS Code（Visual Studio Code）はコードを書くためのエディタ（テキスト編集ツール）です。フォルダごと開くことで、複数のファイルを左側のファイルツリーで管理できます。また、VS Code内蔵のターミナルを使えば、ターミナルとエディタを行き来しなくて済みます。",
+        "description": "VS Codeを起動し、「ファイル → フォルダを開く」からmyappフォルダを選択します。または、ターミナルで「code myapp」と入力するとVS Codeが直接開きます。VS Code内では「ターミナル → 新しいターミナル」でターミナルを開けます。"
+      }
+    ],
+    "hints": [
+      "ターミナルはmacOSなら「アプリケーション → ユーティリティ → ターミナル」で開けます",
+      "VS Codeのターミナル（メニュー: ターミナル → 新しいターミナル）を使うと、エディタとターミナルを同じ画面で使えて便利です",
+      "Pythonが入っていない場合は python.org からダウンロードしてインストールしてください（3.8以上を推奨）"
+    ],
+    "check_items": [
+      "ターミナルで「python --version」または「python3 --version」が実行できる",
+      "「pip install flask」が成功し「Successfully installed」と表示された",
+      "myappフォルダが作成されてVS Codeで開いている"
+    ],
+    "claude_prompt_id": null,
+    "error_ids": []
+  },
+  {
+    "id": 1,
+    "title": "HTML画面を表示する",
+    "subtitle": "Flaskで最初のページを作ろう",
+    "category": "基礎",
+    "estimated_minutes": 15,
+    "description": "Flaskアプリを起動して、ブラウザにHTMLページを表示させます。「Hello, World!」から始めて、開発の流れを体験しましょう。",
+    "learning_goals": [
+      "Flaskアプリの起動方法を理解する",
+      "ルーティングの基本を知る",
+      "HTMLテンプレートを返す方法を学ぶ"
+    ],
+    "terms": ["flask", "routing", "template", "html", "localhost"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "editor",
+        "title": "app.py を作成する",
+        "why": "app.pyはFlaskアプリの「心臓部」です。「どのURLにアクセスしたら何を表示するか」というルール（ルーティング）をここに書きます。`@app.route('/')`は「トップページ（/）にアクセスが来たら」という意味です。",
+        "description": "VS Codeで「app.py」という新しいファイルを作り、以下のコードを貼り付けてください。",
+        "code": "from flask import Flask, render_template\n\napp = Flask(__name__)\n\n@app.route('/')\ndef index():\n    return render_template('index.html')\n\nif __name__ == '__main__':\n    app.run(debug=True)"
+      },
+      {
+        "step": 2,
+        "where": "editor",
+        "title": "templates/index.html を作成する",
+        "why": "HTMLファイルはブラウザに「何を表示するか」を伝えるファイルです。Flaskは`render_template('index.html')`を実行すると、自動的に「templatesフォルダの中のindex.html」を探します。フォルダ名は必ず「templates」（複数形）にしてください。",
+        "description": "「templates」というフォルダを作り、その中に「index.html」を作ってください。",
+        "code": "<!DOCTYPE html>\n<html>\n<head>\n  <title>質問共有アプリ</title>\n</head>\n<body>\n  <h1>質問共有アプリへようこそ</h1>\n</body>\n</html>"
+      },
+      {
+        "step": 3,
+        "where": "terminal",
+        "title": "サーバーを起動してブラウザで確認する",
+        "why": "このコマンドでFlaskの「開発用サーバー」が起動します。サーバーが動いている間、ブラウザから http://localhost:5000 にアクセスするとあなたのアプリが見えます。`debug=True`にしておくと、コードを変更したときに自動で再起動してくれます。",
+        "description": "ターミナルで以下のコマンドを入力してサーバーを起動し、ブラウザで http://localhost:5000 を開いてください。",
+        "type": "terminal",
+        "terminal": {
+          "expected": ["python app.py", "python3 app.py"],
+          "success_output": " * Serving Flask app 'app'\n * Debug mode: on\nWARNING: This is a development server. Do not use it in a production deployment.\n * Running on http://127.0.0.1:5000\nPress CTRL+C to quit",
+          "success_message": "サーバーが起動しました！実際のターミナルで同じコマンドを実行して、ブラウザで http://localhost:5000 を開いてみましょう。",
+          "mistakes": {
+            "python": "実行するファイル名が必要です。「python app.py」と入力してください。",
+            "python app": "拡張子「.py」が必要です。「python app.py」と入力してください。",
+            "flask run": "「flask run」も使えますが、このステップでは「python app.py」を使いましょう。",
+            "node app.py": "「node」はJavaScript用のコマンドです。Pythonファイルの実行は「python」を使います。",
+            "py app.py": "Windowsでは「py」が使えますが、macOSでは「python」または「python3」を使います。",
+            "run app.py": "「run」は存在しないコマンドです。「python app.py」と入力してください。",
+            "python app.html": "実行するのはPythonファイルです。「python app.py」と入力してください。"
+          }
+        }
+      }
+    ],
+    "hints": [
+      "Flaskは `pip install flask` でインストールします",
+      "`debug=True` にするとコード変更時に自動で再起動します",
+      "templatesフォルダはapp.pyと同じ場所に作ります"
+    ],
+    "check_items": [
+      "ブラウザに「質問共有アプリへようこそ」と表示される",
+      "エラーなくサーバーが起動している",
+      "ターミナルに `Running on http://127.0.0.1:5000` と出ている"
+    ],
+    "claude_prompt_id": "p01",
+    "error_ids": ["e01", "e02"]
+  },
+  {
+    "id": 2,
+    "title": "入力フォームを作る",
+    "subtitle": "ユーザーが質問を入力できる画面",
+    "category": "基礎",
+    "estimated_minutes": 20,
+    "description": "HTMLの `<form>` タグを使って、ユーザーが質問のタイトルと内容を入力できるフォームを作ります。",
+    "learning_goals": [
+      "HTMLフォームの基本構造を理解する",
+      "inputタグとtextareaタグの使い方を知る",
+      "submitボタンの役割を理解する"
+    ],
+    "terms": ["form", "input", "post", "get", "submit"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "editor",
+        "title": "フォームをHTMLに追加する",
+        "why": "HTMLの`<form>`タグはユーザーが入力したデータをサーバーに送るための仕組みです。`method=\"POST\"`とすることで、入力データがURLに露出しない安全な方法で送信されます。`action=\"/ask\"`は「このフォームのデータを /ask というURLに送る」という意味です。",
+        "description": "index.htmlの`<body>`の中にフォームを追加します。",
+        "code": "<form method=\"POST\" action=\"/ask\">\n  <div>\n    <label>タイトル</label>\n    <input type=\"text\" name=\"title\" placeholder=\"質問のタイトル\" required>\n  </div>\n  <div>\n    <label>質問内容</label>\n    <textarea name=\"body\" placeholder=\"詳しく書いてください\" rows=\"4\"></textarea>\n  </div>\n  <button type=\"submit\">質問を投稿する</button>\n</form>"
+      },
+      {
+        "step": 2,
+        "where": "editor",
+        "title": "FlaskでPOSTデータを受け取る",
+        "why": "フォームから送られたデータはFlaskの`request.form`で受け取れます。`methods=['POST']`を追加しないと「405 Method Not Allowed」というエラーになります。受け取ったデータはターミナルに表示して確認しましょう。",
+        "description": "app.pyに新しいルート（/ask）を追加します。",
+        "code": "from flask import Flask, render_template, request, redirect\n\n@app.route('/ask', methods=['POST'])\ndef ask():\n    title = request.form.get('title')\n    body = request.form.get('body')\n    print(f'質問: {title}')\n    return redirect('/')"
+      }
+    ],
+    "hints": [
+      "`method=\"POST\"` を指定しないとデータがURLに露出します",
+      "`name` 属性がないとFlask側でデータを取得できません",
+      "`required` をつけると空欄送信を防げます"
+    ],
+    "check_items": [
+      "フォームが画面に表示される",
+      "送信するとターミナルにタイトルが出力される",
+      "送信後にトップページに戻る"
+    ],
+    "claude_prompt_id": "p02",
+    "error_ids": ["e03"]
+  },
+  {
+    "id": 3,
+    "title": "ボタンで質問を追加する",
+    "subtitle": "JavaScriptで動的に要素を追加しよう",
+    "category": "インタラクティブ",
+    "estimated_minutes": 25,
+    "description": "送信ボタンを押したとき、JavaScriptを使って質問をページに動的に追加します。まだ保存はしません。",
+    "learning_goals": [
+      "JavaScriptのイベントリスナーを理解する",
+      "DOM操作の基本を学ぶ",
+      "フォームの入力値を取得する方法を知る"
+    ],
+    "terms": ["javascript", "dom", "event_listener", "element"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "editor",
+        "title": "JavaScriptをHTMLに追加する",
+        "why": "`e.preventDefault()`でページのリロードを止めてから処理します。これがないと、送信するたびにページが更新されて追加した要素が消えてしまいます。`document.createElement`でHTMLの要素をJavaScriptで作り出し、`appendChild`でページに追加します。",
+        "description": "HTMLの末尾（`</body>`の直前）にJavaScriptを書きます。フォームに`id=\"question-form\"`、質問一覧の表示先に`id=\"question-list\"`を付けておく必要があります。",
+        "code": "<script>\nconst form = document.getElementById('question-form');\nconst list = document.getElementById('question-list');\n\nform.addEventListener('submit', function(e) {\n  e.preventDefault();\n  const title = document.getElementById('title').value;\n  const body = document.getElementById('body').value;\n  \n  const item = document.createElement('div');\n  item.innerHTML = `<h3>${title}</h3><p>${body}</p>`;\n  list.appendChild(item);\n  \n  form.reset();\n});\n</script>"
+      }
+    ],
+    "hints": [
+      "`e.preventDefault()` でページのリロードを防ぎます",
+      "`form.reset()` で入力欄を空にできます",
+      "テンプレートリテラル（バッククォート）で文字列に変数を埋め込めます"
+    ],
+    "check_items": [
+      "送信ボタンを押すとページがリロードしない",
+      "入力した内容がリストに追加される",
+      "送信後に入力欄が空になる"
+    ],
+    "claude_prompt_id": "p03",
+    "error_ids": ["e04"]
+  },
+  {
+    "id": 4,
+    "title": "質問一覧を表示する",
+    "subtitle": "Flaskでデータをテンプレートに渡す",
+    "category": "テンプレート",
+    "estimated_minutes": 25,
+    "description": "Pythonのリストに質問を保存し、Jinjaテンプレートでループして一覧表示します。",
+    "learning_goals": [
+      "Flaskからテンプレートへのデータ渡しを理解する",
+      "Jinjaのforループを使いこなす",
+      "リスト形式でデータを管理する方法を知る"
+    ],
+    "terms": ["jinja", "template_variable", "for_loop", "render_template"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "editor",
+        "title": "app.pyでリストにデータを追加・渡す",
+        "why": "グローバル変数`questions`にデータを保存し、`render_template`の引数として渡すことで、Jinjaテンプレート側でそのデータを使えるようになります。`questions=questions`の左側がテンプレートでの変数名、右側がPython側の変数名です。",
+        "description": "app.pyのグローバルスコープにリストを作り、POSTルートで追加、GETルートで渡します。",
+        "code": "questions = []\n\n@app.route('/')\ndef index():\n    return render_template('index.html', questions=questions)\n\n@app.route('/ask', methods=['POST'])\ndef ask():\n    title = request.form.get('title', '').strip()\n    body = request.form.get('body', '').strip()\n    if title:\n        questions.append({'title': title, 'body': body})\n    return redirect('/')"
+      },
+      {
+        "step": 2,
+        "where": "editor",
+        "title": "テンプレートでループして表示する",
+        "why": "`{% for %}`はJinjaのループ構文です。Pythonの`for`ループと同じ意味ですが、`{% %}`で囲みます。`{{ }}`は変数を画面に表示するときに使います。`{% if questions %}`で「質問が1件以上あるとき」だけループを回します。",
+        "description": "index.htmlに質問一覧を表示するJinjaテンプレートを追加します。",
+        "code": "{% if questions %}\n  {% for q in questions %}\n    <div class=\"question-card\">\n      <h3>{{ q.title }}</h3>\n      <p>{{ q.body }}</p>\n    </div>\n  {% endfor %}\n{% else %}\n  <p>まだ質問がありません</p>\n{% endif %}"
+      }
+    ],
+    "hints": [
+      "グローバルリストはサーバー再起動でリセットされます（次のステップで永続化します）",
+      "`{{ }}` はJinjaの変数表示、`{% %}` はJinjaの制御構文です",
+      "`.strip()` で入力の前後の空白を除去できます"
+    ],
+    "check_items": [
+      "投稿するとトップページに一覧が表示される",
+      "複数投稿すると複数表示される",
+      "質問がないとき「まだ質問がありません」と出る"
+    ],
+    "claude_prompt_id": "p04",
+    "error_ids": ["e05"]
+  },
+  {
+    "id": 5,
+    "title": "localStorageに保存する",
+    "subtitle": "ブラウザにデータを永続化しよう",
+    "category": "データ永続化",
+    "estimated_minutes": 30,
+    "description": "ブラウザのlocalStorageを使って、ページをリロードしても質問が消えないようにします。",
+    "learning_goals": [
+      "localStorageの基本操作を理解する",
+      "JSONの読み書きを学ぶ",
+      "ページ読み込み時のデータ復元を実装する"
+    ],
+    "terms": ["local_storage", "json", "stringify", "parse"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "editor",
+        "title": "保存関数・読み込み関数を作る",
+        "why": "localStorageはブラウザにデータを保存する仕組みですが、「文字列しか保存できない」という制限があります。そのため、オブジェクト（辞書）を保存するときは`JSON.stringify()`で文字列に変換し、読み出すときは`JSON.parse()`で元のオブジェクトに戻します。",
+        "description": "JavaScriptにlocalStorageを操作する2つの関数を追加します。",
+        "code": "function saveQuestions(questions) {\n  localStorage.setItem('questions', JSON.stringify(questions));\n}\n\nfunction loadQuestions() {\n  const data = localStorage.getItem('questions');\n  return data ? JSON.parse(data) : [];\n}"
+      },
+      {
+        "step": 2,
+        "where": "editor",
+        "title": "ページ読み込み時にデータを復元する",
+        "why": "`DOMContentLoaded`はページのHTMLが読み込まれた直後に発火するイベントです。ここでlocalStorageのデータを読み出すことで、ページを開いたときに保存済みの質問を復元できます。`renderQuestion(q)`は各質問をHTMLとして画面に追加する関数です。",
+        "description": "ページが開いたときに保存済みの質問を表示する処理を追加します。",
+        "code": "let questions = loadQuestions();\n\ndocument.addEventListener('DOMContentLoaded', function() {\n  questions.forEach(q => renderQuestion(q));\n});\n\nfunction renderQuestion(q) {\n  const item = document.createElement('div');\n  item.className = 'question-card';\n  item.innerHTML = `<h3>${q.title}</h3><p>${q.body}</p>`;\n  document.getElementById('question-list').appendChild(item);\n}"
+      }
+    ],
+    "hints": [
+      "localStorageには文字列しか保存できないので、JSON.stringify()でオブジェクトを変換します",
+      "JSON.parse()でJSON文字列をオブジェクトに戻します",
+      "localStorageはブラウザごと・ドメインごとに独立しています"
+    ],
+    "check_items": [
+      "質問を投稿後にリロードしても消えない",
+      "ブラウザの開発者ツール > Application > Local Storage でデータを確認できる",
+      "データがJSON形式で保存されている"
+    ],
+    "claude_prompt_id": "p05",
+    "error_ids": ["e06"]
+  },
+  {
+    "id": 6,
+    "title": "質問を削除する",
+    "subtitle": "削除ボタンとindexによるデータ管理",
+    "category": "インタラクティブ",
+    "estimated_minutes": 25,
+    "description": "各質問に削除ボタンを追加し、クリックで質問を削除できるようにします。localStorageも同時に更新します。",
+    "learning_goals": [
+      "配列のsplice/filterメソッドを使いこなす",
+      "インデックスでデータを特定する方法を学ぶ",
+      "UIとデータを同期させる考え方を理解する"
+    ],
+    "terms": ["array_filter", "index", "splice", "data_binding"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "editor",
+        "title": "renderQuestion関数に削除ボタンを追加する",
+        "why": "削除ボタンには`onclick`属性でインデックス番号（配列の何番目か）を渡します。後でどの質問を削除するか特定するためです。`${index}`はJavaScriptのテンプレートリテラルで、変数の値を埋め込んでいます。",
+        "description": "renderQuestion関数を書き換えて、削除ボタンを追加します。",
+        "code": "function renderQuestion(q, index) {\n  const item = document.createElement('div');\n  item.className = 'question-card';\n  item.innerHTML = `\n    <h3>${q.title}</h3>\n    <p>${q.body}</p>\n    <button onclick=\"deleteQuestion(${index})\">削除</button>\n  `;\n  return item;\n}"
+      },
+      {
+        "step": 2,
+        "where": "editor",
+        "title": "削除関数を実装する",
+        "why": "`splice(index, 1)`は「配列のindex番目から1つの要素を取り出す（削除する）」メソッドです。削除後は`renderAll()`で画面を全て再描画します。これをしないと、表示上のインデックスとデータのインデックスがズレて次の削除が誤動作します。",
+        "description": "インデックスを指定して削除する関数と、全体を再描画する関数を書きます。",
+        "code": "function deleteQuestion(index) {\n  questions.splice(index, 1);\n  saveQuestions(questions);\n  renderAll();\n}\n\nfunction renderAll() {\n  const list = document.getElementById('question-list');\n  list.innerHTML = '';\n  questions.forEach((q, i) => {\n    list.appendChild(renderQuestion(q, i));\n  });\n}"
+      }
+    ],
+    "hints": [
+      "`splice(index, 1)` は指定した位置から1つの要素を削除します",
+      "削除後は画面を再描画（renderAll）してindexのズレを防ぎます",
+      "`filter` でも削除できます: `questions = questions.filter((_, i) => i !== index)`"
+    ],
+    "check_items": [
+      "削除ボタンを押すと該当の質問が消える",
+      "リロードしても削除されたままになっている",
+      "残りの質問は正常に表示される"
+    ],
+    "claude_prompt_id": "p06",
+    "error_ids": ["e04"]
+  },
+  {
+    "id": 7,
+    "title": "管理者画面の考え方を学ぶ",
+    "subtitle": "ルーティングで画面を分ける",
+    "category": "設計",
+    "estimated_minutes": 30,
+    "description": "一般ユーザー向けの画面と管理者向けの画面を分ける設計を学びます。Flaskのルーティングで `/admin` を追加します。",
+    "learning_goals": [
+      "ルーティングで画面を分ける設計を理解する",
+      "管理者と一般ユーザーの画面分離の意味を知る",
+      "blueprintの考え方の入口を学ぶ"
+    ],
+    "terms": ["routing", "admin", "blueprint", "access_control"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "editor",
+        "title": "管理者用ルートをapp.pyに追加する",
+        "why": "Flaskでは`@app.route('/admin')`のように書くだけで、新しいURLへのアクセスを処理できます。これを「ルーティング」と呼びます。ユーザー向けと管理者向けでURLを分けることで、将来的に管理者だけにアクセス制限をかけやすくなります。",
+        "description": "app.pyに /admin ルートを追加します。",
+        "code": "@app.route('/admin')\ndef admin():\n    return render_template('admin.html', questions=questions)"
+      },
+      {
+        "step": 2,
+        "where": "editor",
+        "title": "admin.htmlを作る",
+        "why": "管理者向けのHTMLを別ファイルに分けることで、ユーザー画面とは独立して変更できます。`{{ questions|length }}`は配列の要素数を表示するJinja構文です。`loop.index0`はJinjaの「0から始まるループ番号」で、削除などの処理に使えます。",
+        "description": "templatesフォルダにadmin.htmlを作ります。",
+        "code": "<!DOCTYPE html>\n<html>\n<head><title>管理画面</title></head>\n<body>\n  <h1>管理者画面</h1>\n  <p>投稿数: {{ questions|length }}</p>\n  {% for q in questions %}\n    <div>\n      <strong>{{ q.title }}</strong>\n      <a href=\"/admin/delete/{{ loop.index0 }}\">削除</a>\n    </div>\n  {% endfor %}\n  <a href=\"/\">ユーザー画面へ</a>\n</body>\n</html>"
+      }
+    ],
+    "hints": [
+      "実際の管理者画面にはログイン認証が必要です（今回は省略）",
+      "`loop.index0` はJinjaの0始まりのループインデックスです",
+      "Blueprintを使うと管理者機能を別ファイルに分けられます"
+    ],
+    "check_items": [
+      "http://localhost:5000/admin にアクセスできる",
+      "投稿数が正しく表示される",
+      "ユーザー画面へのリンクが動作する"
+    ],
+    "claude_prompt_id": "p07",
+    "error_ids": ["e01"]
+  },
+  {
+    "id": 8,
+    "title": "エラーを読んで修正する",
+    "subtitle": "エラーメッセージを怖がらないで",
+    "category": "デバッグ",
+    "estimated_minutes": 30,
+    "description": "よくあるエラーを実際に発生させて読み解く練習をします。エラーメッセージは「どこで・何が・なぜ失敗したか」を教えてくれます。",
+    "learning_goals": [
+      "Flaskのエラーページの読み方を知る",
+      "Traceback（エラーの追跡情報）を理解する",
+      "Claude Codeへのエラー報告の書き方を学ぶ"
+    ],
+    "terms": ["traceback", "debug_mode", "500_error", "404_error"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "editor",
+        "title": "意図的にエラーを起こす",
+        "why": "エラーを「見慣れる」ことがデバッグの第一歩です。怖くはありません。この練習では存在しないテンプレートを指定して、Flaskがどんなエラーを出すか確認します。",
+        "description": "app.pyに存在しないテンプレートを指定するルートを一時的に追加してみましょう。",
+        "code": "# 意図的なエラー例\n@app.route('/test-error')\ndef test_error():\n    return render_template('not_exist.html')  # 存在しないテンプレート"
+      },
+      {
+        "step": 2,
+        "where": "browser",
+        "title": "エラーメッセージを読む",
+        "why": "Flaskは`debug=True`のとき、ブラウザにエラーの詳細（Traceback）を表示します。赤字の一番下の行が「何が起きたか」のメッセージです。「どのファイルの何行目で」エラーが起きたかも分かります。上から下に読むのではなく、下から上に読むと原因が掴みやすいです。",
+        "description": "サーバーを起動した状態で http://localhost:5000/test-error にアクセスし、表示されるエラーページを観察してください。"
+      },
+      {
+        "step": 3,
+        "where": "editor",
+        "title": "Claude Codeへの報告文を書く",
+        "why": "Claude Codeにエラーを相談するときは「エラーメッセージ・ファイル名・試したこと・期待する動作」を伝えると素早く解決できます。「エラーが出ました」だけでは情報が足りません。",
+        "description": "以下のような形式でエラーを報告する練習をしましょう。",
+        "code": "# 良い報告の例\n以下のエラーが発生しました。\n\nエラー: TemplateNotFound: not_exist.html\nファイル: app.py\nルート: /test-error\n\n試したこと: templatesフォルダを確認しましたが見つかりませんでした\n期待する動作: エラーなくページが表示される"
+      }
+    ],
+    "hints": [
+      "エラーの最後の行が一番重要なメッセージです",
+      "Tracebackは下から読むと原因が掴みやすいです",
+      "debug=Trueのときブラウザ上でエラー詳細が見られます"
+    ],
+    "check_items": [
+      "エラーページのどこにファイル名と行番号があるか分かる",
+      "エラーの種類（TemplateNotFound, KeyError等）を識別できる",
+      "Claude Codeへの報告文を書ける"
+    ],
+    "claude_prompt_id": "p08",
+    "error_ids": ["e01", "e02", "e03", "e04", "e05"]
+  },
+  {
+    "id": 9,
+    "title": "デプロイの流れを理解する",
+    "subtitle": "ローカルから本番環境へ",
+    "category": "デプロイ",
+    "estimated_minutes": 40,
+    "description": "作ったアプリをインターネットに公開するためのステップを学びます。GitHub → Render というフローを理解しましょう。",
+    "learning_goals": [
+      "ローカル環境と本番環境の違いを理解する",
+      "requirements.txtとProcfileの役割を知る",
+      "GitHubへのpushとRenderへのデプロイの流れを理解する"
+    ],
+    "terms": ["deploy", "github", "render", "requirements_txt", "procfile", "environment_variable"],
+    "steps": [
+      {
+        "step": 1,
+        "where": "editor",
+        "title": "requirements.txtを作る",
+        "why": "本番サーバーはあなたのPCの環境を知りません。「どのパッケージが必要か」をrequirements.txtに書いておくことで、本番環境でも`pip install -r requirements.txt`を実行するだけで同じパッケージがインストールされます。",
+        "description": "プロジェクトフォルダに「requirements.txt」というファイルを作り、以下を書きます。",
+        "code": "flask\ngunicorn"
+      },
+      {
+        "step": 2,
+        "where": "editor",
+        "title": "Procfileを作る",
+        "why": "RenderはProcfileを読んでアプリの起動コマンドを知ります。`gunicorn`は本番用のサーバーで、Flaskの開発用サーバーより安定しています。`app:app`は「app.pyの中のappオブジェクトを使う」という意味です。",
+        "description": "プロジェクトフォルダに「Procfile」（拡張子なし）というファイルを作ります。",
+        "code": "web: gunicorn app:app"
+      },
+      {
+        "step": 3,
+        "where": "terminal",
+        "title": "Gitリポジトリを初期化する",
+        "why": "Gitはコードの「バージョン管理ツール」です。ゲームのセーブデータのように、コードの変更履歴を記録できます。`git init`でこのフォルダをGitの管理下に置きます。プロジェクト開始時に一度だけ実行します。",
+        "description": "ターミナルで以下のコマンドを入力してください。",
+        "type": "terminal",
+        "terminal": {
+          "expected": ["git init"],
+          "success_output": "Initialized empty Git repository in /myapp/.git/",
+          "success_message": "Gitリポジトリが作成されました！これでコードの変更履歴を管理できます。次は「git add .」でファイルを追加します。",
+          "mistakes": {
+            "git": "サブコマンドが必要です。「git init」と入力してください。",
+            "git initialize": "「initialize」ではなく「init」です。「git init」と入力してください。",
+            "git start": "「start」は存在しません。「git init」が正しいです。",
+            "init": "先頭に「git」が必要です。「git init」と入力してください。",
+            "git init .": "引数は不要です。「git init」だけで大丈夫です。"
+          }
+        }
+      },
+      {
+        "step": 4,
+        "where": "terminal",
+        "title": "全ファイルをステージングに追加する",
+        "why": "Gitは「どのファイルをコミット（保存点作成）に含めるか」を明示的に指定する必要があります。これを「ステージング」と言います。`git add .`の「.」は「現在のフォルダ全体」を意味し、全ファイルをコミット対象に追加します。",
+        "description": "以下のコマンドで全ファイルをステージングエリアに追加します。",
+        "type": "terminal",
+        "terminal": {
+          "expected": ["git add .", "git add -A"],
+          "success_output": "",
+          "success_message": "全ファイルがステージングに追加されました！次は「git commit」で保存点を作ります。",
+          "mistakes": {
+            "git add": "対象が必要です。全ファイルを追加するには「git add .」と入力してください。",
+            "git add *": "「*」でも動きますが、慣習的に「.」を使います。「git add .」と入力してください。",
+            "git stage .": "「stage」コマンドはありません。「git add .」と入力してください。",
+            "add .": "先頭に「git」が必要です。「git add .」と入力してください。",
+            "git add all": "「all」は正しくありません。「git add .」または「git add -A」と入力してください。"
+          }
+        }
+      },
+      {
+        "step": 5,
+        "where": "terminal",
+        "title": "コミットして保存点を作る",
+        "why": "`git commit`でコードの「スナップショット（保存点）」を作ります。`-m`の後にダブルクォートで囲んだメッセージを書くことで、「いつ、何をしたか」を記録できます。このメッセージは後でコードの履歴を見るときに役立ちます。",
+        "description": "以下のコマンドでコミットメッセージ付きで保存点を作ります。",
+        "type": "terminal",
+        "terminal": {
+          "expected": ["git commit -m \"first commit\"", "git commit -m 'first commit'", "git commit -m \"initial commit\"", "git commit -m 'initial commit'"],
+          "success_output": "[main (root-commit) a1b2c3d] first commit\n 4 files changed, 50 insertions(+)",
+          "success_message": "コミット完了！保存点が作られました。あとはGitHubにリポジトリを作り「git push」でアップロードします（実際のターミナルで実行してください）。",
+          "mistakes": {
+            "git commit": "コミットメッセージが必要です。「git commit -m \"first commit\"」と入力してください。",
+            "git commit -m": "メッセージが必要です。例：「git commit -m \"first commit\"」",
+            "git commit first commit": "メッセージは「-m」の後にダブルクォートで囲みます：「git commit -m \"first commit\"」",
+            "commit -m \"first commit\"": "先頭に「git」が必要です。「git commit -m \"first commit\"」と入力してください。",
+            "git save": "Gitの保存コマンドは「commit」です。「git commit -m \"first commit\"」と入力してください。"
+          }
+        }
+      },
+      {
+        "step": 6,
+        "where": "browser",
+        "title": "Renderでデプロイする",
+        "why": "GitHubのコードをRenderと連携させると、GitHubにpushするたびに自動でデプロイ（インターネットへ公開）されます。環境変数（SECRET_KEYなど）はRenderのダッシュボードで設定します。コードに直接書くとセキュリティ上危険なためです。",
+        "description": "Render.comでアカウントを作り、「New Web Service」からGitHubリポジトリを連携します。Build CommandとStart Commandを以下のように設定してください。",
+        "code": "# Build Command\npip install -r requirements.txt\n\n# Start Command\ngunicorn app:app"
+      }
+    ],
+    "hints": [
+      "`gunicorn` はFlaskの開発用サーバーより安定した本番用サーバーです",
+      "Renderは無料プランでデプロイできます",
+      "環境変数はRenderのダッシュボードで設定します"
+    ],
+    "check_items": [
+      "requirements.txtにflaskとgunicornが入っている",
+      "Procfileが正しく書かれている",
+      "GitHubのリポジトリにファイルがpushされている",
+      "Renderで「Deploy succeeded」と表示される"
+    ],
+    "claude_prompt_id": "p09",
+    "error_ids": ["e07"]
+  }
+]

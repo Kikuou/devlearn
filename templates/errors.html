@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}エラー解説 | DevLearn{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">&#9888; エラー解説</h1>
+  <p class="page-desc">よくあるエラーの原因と対処法です。エラーが出たらここで確認しましょう。</p>
+</div>
+
+<div class="errors-list">
+  {% for error in errors %}
+  <a href="/errors/{{ error.id }}" class="error-card">
+    <div class="error-card-header">
+      <span class="error-type-badge">{{ error.error_type }}</span>
+      <span class="error-difficulty difficulty-{{ error.difficulty }}">{{ error.difficulty }}</span>
+    </div>
+    <h3 class="error-card-title">{{ error.display_name }}</h3>
+    <p class="error-card-message"><code>{{ error.typical_message }}</code></p>
+    <p class="error-card-what">{{ error.what_happened }}</p>
+    <span class="error-link-hint">対処法を見る &rarr;</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

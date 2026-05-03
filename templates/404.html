@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}404 ページが見つかりません | DevLearn{% endblock %}
+
+{% block content %}
+<div class="error-page">
+  <div class="error-page-icon">&#128269;</div>
+  <h1 class="error-page-title">404 — ページが見つかりません</h1>
+  <p class="error-page-desc">URLが間違っているか、ページが削除された可能性があります。</p>
+  <div class="error-page-tip">
+    <strong>&#128161; ヒント:</strong>
+    Flaskで404が出るときはルートの設定を確認しましょう。
+    <a href="/errors/e01">→ エラー解説を見る</a>
+  </div>
+  <a href="/" class="btn btn-primary">ホームに戻る</a>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Webアプリ開発学習{% endblock %} | DevLearn</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo">
+        <span class="logo-icon">&#9670;</span>
+        <span class="logo-text">DevLearn</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/" class="nav-link">&#127968; ホーム</a>
+        <a href="/terms" class="nav-link">&#128218; 用語集</a>
+        <a href="/prompts" class="nav-link">&#128172; プロンプト</a>
+        <a href="/errors" class="nav-link">&#9888; エラー解説</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>Webアプリ開発学習 &mdash; 質問共有アプリを作りながら学ぼう</p>
+  </footer>
+
+  <!-- 用語ポップアップ -->
+  <div id="term-popup" class="term-popup hidden">
+    <div class="term-popup-inner">
+      <button class="term-popup-close" id="term-popup-close">&times;</button>
+      <div id="term-popup-content"></div>
+    </div>
+  </div>
+  <div id="term-popup-overlay" class="term-popup-overlay hidden"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

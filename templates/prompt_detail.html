@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ prompt.goal }} | プロンプト | DevLearn{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+  <div class="breadcrumb">
+    <a href="/">ホーム</a> &rsaquo;
+    <a href="/prompts">プロンプト補助</a> &rsaquo;
+    <span>{{ prompt.goal }}</span>
+  </div>
+
+  <div class="detail-header">
+    <h1 class="detail-title">{{ prompt.goal }}</h1>
+    <p class="detail-short">{{ prompt.situation }}</p>
+    <div class="prompt-tags">
+      {% for tag in prompt.tags %}
+      <span class="prompt-tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-main">
+      <section class="detail-section">
+        <div class="prompt-copy-header">
+          <h2 class="detail-section-title">&#128172; Claude Codeへの指示文</h2>
+          <button class="btn btn-primary" onclick="copyPrompt()">&#128203; 全文コピー</button>
+        </div>
+        <p class="prompt-usage-note">このテンプレートをコピーして、<strong>（）内を実際の内容に書き換えて</strong>Claude Codeに貼り付けてください。</p>
+        <div class="code-block-wrapper prompt-block">
+          <pre class="code-block" id="prompt-text">{{ prompt.prompt }}</pre>
+        </div>
+      </section>
+    </div>
+
+    <aside class="detail-sidebar">
+      <div class="sidebar-card">
+        <h3 class="sidebar-heading">&#128161; 使い方</h3>
+        <ol class="usage-steps">
+          <li>「全文コピー」ボタンを押す</li>
+          <li>Claude Codeのチャット欄に貼り付ける</li>
+          <li>（　）の部分を実際の内容に書き換える</li>
+          <li>送信する</li>
+        </ol>
+      </div>
+      <div class="sidebar-card">
+        <a href="/prompts" class="btn btn-ghost btn-block">&larr; プロンプト一覧に戻る</a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function copyPrompt() {
+  const text = document.getElementById('prompt-text').textContent;
+  navigator.clipboard.writeText(text).then(function() {
+    const btn = document.querySelector('.btn-primary');
+    btn.textContent = '✓ コピーしました！';
+    setTimeout(function() { btn.textContent = '📋 全文コピー'; }, 2500);
+
+    const progress = JSON.parse(localStorage.getItem('devlearn_progress') || '{}');
+    if (!progress.used_prompts) progress.used_prompts = [];
+    const pid = '{{ prompt.id }}';
+    if (!progress.used_prompts.includes(pid)) progress.used_prompts.push(pid);
+    localStorage.setItem('devlearn_progress', JSON.stringify(progress));
+  });
+}
+</script>
+{% endblock %}

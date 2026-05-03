@@ -1,0 +1,392 @@
+{
+  "flask": {
+    "id": "flask",
+    "term": "Flask",
+    "short_description": "PythonのWebフレームワーク",
+    "context_description": "FlaskはPythonで書かれた軽量なWebアプリケーションフレームワークです。ルーティング、テンプレート描画、リクエスト処理などWebアプリの基本機能が揃っています。「マイクロフレームワーク」と呼ばれるように、最小限の機能に絞っているため学習しやすいのが特徴です。",
+    "prompt_usage": "「Flaskのルートに〇〇の処理を追加してください」のように使います",
+    "common_misunderstanding": "FlaskはDjangoと比べて機能が少ないと思われますが、拡張ライブラリで必要な機能を追加できます",
+    "category": "フレームワーク",
+    "related_terms": ["routing", "template", "render_template"]
+  },
+  "routing": {
+    "id": "routing",
+    "term": "ルーティング",
+    "short_description": "URLとPython関数を結びつける仕組み",
+    "context_description": "ルーティングとは、特定のURLにアクセスしたとき、どの処理（関数）を実行するかを定義することです。Flaskでは `@app.route('/パス')` というデコレータで設定します。例えば `/` にアクセスしたらトップページを表示、`/about` にアクセスしたら自己紹介ページを表示する、といった対応関係を作ります。",
+    "prompt_usage": "「/profile というルートを追加して、profile.htmlを返してください」のように使います",
+    "common_misunderstanding": "ルーティングはURLとファイルの対応ではなく、URLとPython関数の対応です",
+    "category": "Flask基礎",
+    "related_terms": ["flask", "get", "post"]
+  },
+  "template": {
+    "id": "template",
+    "term": "テンプレート",
+    "short_description": "Pythonの値を埋め込めるHTMLファイル",
+    "context_description": "テンプレートはHTMLにPythonの変数や制御構文（if/for）を埋め込める特殊なHTMLファイルです。FlaskはJinja2というテンプレートエンジンを使います。`{{ 変数名 }}` で値を表示し、`{% for %}` や `{% if %}` で条件分岐やループを書けます。templatesフォルダに置く必要があります。",
+    "prompt_usage": "「テンプレートのfor文でquestions一覧を表示してください」のように使います",
+    "common_misunderstanding": "テンプレートはPythonファイルではなく.htmlファイルです。拡張子を間違えないようにしましょう",
+    "category": "Flask基礎",
+    "related_terms": ["jinja", "render_template", "template_variable"]
+  },
+  "html": {
+    "id": "html",
+    "term": "HTML",
+    "short_description": "Webページの骨格を作るマークアップ言語",
+    "context_description": "HTMLはWebページの構造を定義する言語です。`<h1>` で見出し、`<p>` で段落、`<div>` でブロック、`<form>` でフォームを表現します。ブラウザはHTMLを読んでページを描画します。CSSで見た目を整え、JavaScriptで動きを加えることでWebアプリが完成します。",
+    "prompt_usage": "「index.htmlにdivタグでカードレイアウトを追加してください」のように使います",
+    "common_misunderstanding": "HTMLはプログラミング言語ではなく「マークアップ言語」です。条件分岐などのロジックは書けません",
+    "category": "フロントエンド基礎",
+    "related_terms": ["form", "template", "css"]
+  },
+  "localhost": {
+    "id": "localhost",
+    "term": "localhost",
+    "short_description": "自分のPCを指す特別なアドレス",
+    "context_description": "localhostは自分のコンピュータ自身を指す特別なホスト名です。`http://localhost:5000` はポート5000番で動いているFlaskサーバーにアクセスするURLです。開発中はこのURLでアプリを確認します。インターネットには公開されていないため、自分だけが見られます。",
+    "prompt_usage": "「localhostで動作確認しながら実装してください」のように使います",
+    "common_misunderstanding": "localhostにアクセスするにはFlaskサーバーが起動している必要があります",
+    "category": "開発環境",
+    "related_terms": ["flask", "deploy"]
+  },
+  "form": {
+    "id": "form",
+    "term": "フォーム",
+    "short_description": "ユーザーがデータを入力して送信する仕組み",
+    "context_description": "HTMLのformタグはユーザーがテキストや選択肢を入力し、サーバーに送信するための要素です。`method` にはGETまたはPOSTを指定し、`action` に送信先のURLを指定します。入力欄の `name` 属性がサーバー側でデータを受け取るときのキーになります。",
+    "prompt_usage": "「formタグのmethodをPOSTにして/askへ送信してください」のように使います",
+    "common_misunderstanding": "formのnameを設定し忘れると、Flaskでrequest.form.get()しても値がNoneになります",
+    "category": "フロントエンド基礎",
+    "related_terms": ["post", "get", "input", "submit"]
+  },
+  "input": {
+    "id": "input",
+    "term": "inputタグ",
+    "short_description": "一行テキストや選択肢を入力する部品",
+    "context_description": "inputタグはテキスト入力、ラジオボタン、チェックボックス、日付選択など多様な入力部品を作ります。`type` 属性で種類を指定し（text, email, password, checkbox等）、`name` 属性でサーバーへの送信名を設定します。`placeholder` で入力例を薄く表示できます。",
+    "prompt_usage": "「inputタグにtype=emailを追加してメールアドレスの形式チェックをしてください」のように使います",
+    "common_misunderstanding": "inputタグは自己終了タグ（`<input />`）で、閉じタグが不要です",
+    "category": "フロントエンド基礎",
+    "related_terms": ["form", "post", "submit"]
+  },
+  "post": {
+    "id": "post",
+    "term": "POSTメソッド",
+    "short_description": "データをサーバーに送信するHTTPメソッド",
+    "context_description": "POSTはHTTPの通信方式のひとつで、フォームのデータなどをサーバーに送信するために使います。データはURLではなくリクエストの本文（Body）に含まれます。ログイン情報や投稿内容の送信に使われます。対してGETはURLにデータが含まれるため、ページ閲覧に使います。",
+    "prompt_usage": "「@app.routeにmethods=['POST']を追加して、フォームのデータを受け取ってください」のように使います",
+    "common_misunderstanding": "Flaskのルートはデフォルトでは GET のみ受け付けます。POSTを受け取るには `methods=['POST']` が必要です",
+    "category": "HTTP基礎",
+    "related_terms": ["get", "form", "request"]
+  },
+  "get": {
+    "id": "get",
+    "term": "GETメソッド",
+    "short_description": "サーバーからデータを取得するHTTPメソッド",
+    "context_description": "GETはWebページを閲覧するときに使われるHTTPメソッドです。URLにパラメータを含める（クエリ文字列: `?key=value`）ことができます。検索（`?q=Flask`）や一覧表示に向いています。データを変更する操作（投稿・削除）にはPOSTを使うのが原則です。",
+    "prompt_usage": "「GETでURLのパラメータから検索キーワードを取得してください」のように使います",
+    "common_misunderstanding": "GETリクエストのパラメータはURLに表示されるため、パスワードなど機密情報の送信には使えません",
+    "category": "HTTP基礎",
+    "related_terms": ["post", "routing", "request"]
+  },
+  "submit": {
+    "id": "submit",
+    "term": "submit",
+    "short_description": "フォームを送信するボタン",
+    "context_description": "type=\"submit\" のinputまたはbuttonタグを使うと、フォームを送信するボタンになります。クリックするとformタグのactionで指定したURLへデータが送信されます。JavaScriptで `e.preventDefault()` を呼ぶことで送信をキャンセルし、独自の処理に変えることができます。",
+    "prompt_usage": "「submitボタンのイベントをJavaScriptで制御して、ページ遷移なしに処理してください」のように使います",
+    "common_misunderstanding": "buttonタグはデフォルトでtype=\"submit\"です。フォーム外のボタンは `type=\"button\"` を明示しないと誤送信されることがあります",
+    "category": "フロントエンド基礎",
+    "related_terms": ["form", "input", "event_listener"]
+  },
+  "javascript": {
+    "id": "javascript",
+    "term": "JavaScript",
+    "short_description": "ブラウザ上で動くプログラミング言語",
+    "context_description": "JavaScriptはWebブラウザで動作するプログラミング言語です。ページのリロードなしにコンテンツを変更したり（DOM操作）、ユーザーの操作に反応したり（イベント処理）、サーバーと非同期通信（Fetch API）したりできます。HTMLの `<script>` タグ内か、`.js` ファイルとして読み込んで使います。",
+    "prompt_usage": "「JavaScriptでボタンクリック時に要素を追加する処理を書いてください」のように使います",
+    "common_misunderstanding": "JavaScriptはJavaとは別の言語です。名前は似ていますが全く異なります",
+    "category": "フロントエンド基礎",
+    "related_terms": ["dom", "event_listener", "local_storage"]
+  },
+  "dom": {
+    "id": "dom",
+    "term": "DOM",
+    "short_description": "JavaScriptからHTMLを操作するための仕組み",
+    "context_description": "DOM（Document Object Model）はHTMLをJavaScriptから操作するためのインターフェースです。`document.getElementById('id')` で要素を取得し、`.innerHTML` で内容を変更、`.appendChild()` で子要素を追加できます。DOMを操作することでページをリロードせずに表示内容を動的に変えられます。",
+    "prompt_usage": "「DOM操作でquestion-listにdiv要素を追加してください」のように使います",
+    "common_misunderstanding": "DOMはHTMLファイルそのものではなく、ブラウザがHTMLを読み込んだ後にメモリ上に作るツリー構造です",
+    "category": "フロントエンド基礎",
+    "related_terms": ["javascript", "event_listener", "element"]
+  },
+  "event_listener": {
+    "id": "event_listener",
+    "term": "イベントリスナー",
+    "short_description": "ユーザー操作を検知して処理を実行する仕組み",
+    "context_description": "イベントリスナーは「クリック」「入力」「送信」などのユーザー操作（イベント）を検知して、あらかじめ登録した関数を実行する仕組みです。`element.addEventListener('click', 関数)` のように書きます。イベントの種類には click, submit, change, keydown などがあります。",
+    "prompt_usage": "「submitイベントリスナーを追加してフォームの送信を処理してください」のように使います",
+    "common_misunderstanding": "`addEventListener` の第2引数は関数の参照です。`myFunc()` と書くと即実行されてしまいます。`myFunc` と括弧なしで渡しましょう",
+    "category": "フロントエンド基礎",
+    "related_terms": ["javascript", "dom", "submit"]
+  },
+  "element": {
+    "id": "element",
+    "term": "要素（エレメント）",
+    "short_description": "HTMLのタグひとつひとつのこと",
+    "context_description": "HTMLの各タグ（`<div>`, `<p>`, `<button>` など）はDOMにおける「要素（element）」です。JavaScriptで `document.createElement('div')` と書くと新しいdiv要素を作れます。要素には `className`, `innerHTML`, `id` などのプロパティがあります。",
+    "prompt_usage": "「createElement('div')で新しい質問カード要素を作ってquestion-listに追加してください」のように使います",
+    "common_misunderstanding": "createElementした要素はまだDOM上に存在しません。`appendChild` や `insertBefore` で追加する必要があります",
+    "category": "フロントエンド基礎",
+    "related_terms": ["dom", "javascript"]
+  },
+  "local_storage": {
+    "id": "local_storage",
+    "term": "localStorage",
+    "short_description": "ブラウザにデータを永続保存する仕組み",
+    "context_description": "localStorageはブラウザが提供するキー・バリュー形式のストレージです。ページを閉じても・リロードしてもデータが保持されます。`localStorage.setItem('key', value)` で保存し、`getItem('key')` で取得します。文字列しか保存できないため、オブジェクトはJSON.stringify()で変換します。",
+    "prompt_usage": "「localStorageのquestionsキーに配列をJSON形式で保存してください」のように使います",
+    "common_misunderstanding": "localStorageはサーバーに送信されません。ブラウザのみで保持されます。別のデバイスや別ブラウザからは見えません",
+    "category": "ブラウザAPI",
+    "related_terms": ["json", "javascript", "stringify", "parse"]
+  },
+  "json": {
+    "id": "json",
+    "term": "JSON",
+    "short_description": "データを文字列で表現する形式",
+    "context_description": "JSON（JavaScript Object Notation）はデータを文字列で表現する軽量なフォーマットです。`{\"key\": \"value\"}` のような形式で、数値・文字列・配列・オブジェクトを表現できます。Webの世界でAPIのデータやlocalStorageへの保存に広く使われています。",
+    "prompt_usage": "「APIのレスポンスをJSON形式で返してください」のように使います",
+    "common_misunderstanding": "JSONのキーはダブルクォートで囲む必要があります。シングルクォートはJSONでは無効です",
+    "category": "データ形式",
+    "related_terms": ["local_storage", "stringify", "parse"]
+  },
+  "stringify": {
+    "id": "stringify",
+    "term": "JSON.stringify()",
+    "short_description": "JavaScriptのオブジェクトをJSON文字列に変換する",
+    "context_description": "`JSON.stringify()` はJavaScriptのオブジェクト・配列をJSON形式の文字列に変換します。localStorageはオブジェクトを直接保存できないため、この変換が必要です。例: `JSON.stringify([{title: 'test'}])` → `'[{\"title\":\"test\"}]'`",
+    "prompt_usage": "「questionsをJSON.stringifyしてlocalStorageに保存してください」のように使います",
+    "common_misunderstanding": "JSON.stringifyは循環参照（オブジェクトが自分自身を含む）があるとエラーになります",
+    "category": "JavaScript組み込み",
+    "related_terms": ["json", "parse", "local_storage"]
+  },
+  "parse": {
+    "id": "parse",
+    "term": "JSON.parse()",
+    "short_description": "JSON文字列をJavaScriptのオブジェクトに変換する",
+    "context_description": "`JSON.parse()` はJSON形式の文字列をJavaScriptのオブジェクト・配列に戻します。localStorageから取得した文字列データを操作可能なオブジェクトに変換するときに使います。例: `JSON.parse('[{\"title\":\"test\"}]')` → `[{title: 'test'}]`",
+    "prompt_usage": "「localStorageからJSONを取得してJSON.parseでオブジェクトに戻してください」のように使います",
+    "common_misunderstanding": "JSON.parseに無効なJSON文字列を渡すとエラーになります。try/catchで安全に扱いましょう",
+    "category": "JavaScript組み込み",
+    "related_terms": ["json", "stringify", "local_storage"]
+  },
+  "jinja": {
+    "id": "jinja",
+    "term": "Jinja2",
+    "short_description": "FlaskのHTMLテンプレートエンジン",
+    "context_description": "Jinja2はFlaskが使うテンプレートエンジンです。HTMLファイル内でPythonのような構文が書けます。`{{ 変数 }}` で値の表示、`{% if %}...{% endif %}` で条件分岐、`{% for item in list %}...{% endfor %}` でループを書きます。Flask側から `render_template('file.html', 変数=値)` で変数を渡します。",
+    "prompt_usage": "「Jinjaテンプレートのfor文でquestions配列を表示してください」のように使います",
+    "common_misunderstanding": "`{{ }}` の中にはPythonの複雑なロジックは書けません。ロジックはFlask側で処理してから変数として渡しましょう",
+    "category": "Flask基礎",
+    "related_terms": ["template", "render_template", "for_loop"]
+  },
+  "template_variable": {
+    "id": "template_variable",
+    "term": "テンプレート変数",
+    "short_description": "Flaskからテンプレートに渡す値",
+    "context_description": "テンプレート変数はFlaskのPythonコードからHTMLテンプレートに渡すデータです。`render_template('index.html', questions=questions)` のように渡し、テンプレート内では `{{ questions }}` で参照します。辞書・リスト・文字列など様々なデータを渡せます。",
+    "prompt_usage": "「render_templateにusersとtitleを渡してテンプレートで表示してください」のように使います",
+    "common_misunderstanding": "テンプレート変数はFlask側で渡さないと `UndefinedError` になります",
+    "category": "Flask基礎",
+    "related_terms": ["jinja", "template", "render_template"]
+  },
+  "for_loop": {
+    "id": "for_loop",
+    "term": "forループ",
+    "short_description": "繰り返し処理を行う構文",
+    "context_description": "forループはリストや配列の要素を一つずつ処理する繰り返し構文です。Jinjaでは `{% for item in items %}...{% endfor %}` と書き、`{{ item.プロパティ }}` でアクセスします。`loop.index`（1始まり）や `loop.index0`（0始まり）で現在のインデックスを取得できます。",
+    "prompt_usage": "「for文でquestions配列を繰り返して各質問をdivタグで表示してください」のように使います",
+    "common_misunderstanding": "Jinjaのforブロックは必ず `{% endfor %}` で閉じる必要があります",
+    "category": "プログラミング基礎",
+    "related_terms": ["jinja", "template", "array_filter"]
+  },
+  "render_template": {
+    "id": "render_template",
+    "term": "render_template()",
+    "short_description": "FlaskでHTMLテンプレートを返す関数",
+    "context_description": "`render_template()` はFlaskの関数で、テンプレートファイルをレンダリング（変数を展開してHTML化）してレスポンスとして返します。`return render_template('index.html', key=value)` の形で使います。引数の `key=value` がテンプレートで使える変数になります。",
+    "prompt_usage": "「render_templateでindex.htmlにquestionsリストを渡してください」のように使います",
+    "common_misunderstanding": "テンプレートファイルは `templates/` フォルダに置く必要があります。それ以外の場所では見つからずエラーになります",
+    "category": "Flask基礎",
+    "related_terms": ["template", "jinja", "template_variable"]
+  },
+  "array_filter": {
+    "id": "array_filter",
+    "term": "filter()",
+    "short_description": "配列から条件に合う要素だけを取り出す",
+    "context_description": "`Array.filter()` はJavaScriptの配列メソッドで、条件関数に合致する要素だけを含む新しい配列を返します。例: `questions.filter(q => q.title !== '')` で空のタイトルを除外。元の配列は変更しません。不要な要素の削除にも使えます。",
+    "prompt_usage": "「filterで特定のindexの要素を除外してquestions配列を更新してください」のように使います",
+    "common_misunderstanding": "filterは元の配列を変更しません。必ず戻り値を変数に代入して使います",
+    "category": "JavaScript基礎",
+    "related_terms": ["javascript", "index", "splice"]
+  },
+  "index": {
+    "id": "index",
+    "term": "インデックス",
+    "short_description": "配列の何番目かを示す数値（0始まり）",
+    "context_description": "インデックスは配列の要素の位置を示す数値です。JavaScriptでは0から始まります（0始まり）。`array[0]` が最初の要素、`array[1]` が次の要素です。forEachやmapの第2引数でインデックスを取得できます: `arr.forEach((item, index) => ...)`",
+    "prompt_usage": "「indexを使って特定の質問にアクセスしてください」のように使います",
+    "common_misunderstanding": "インデックスは0から始まるため、3番目の要素は `array[2]` です。1始まりと混同しないようにしましょう",
+    "category": "プログラミング基礎",
+    "related_terms": ["array_filter", "splice", "for_loop"]
+  },
+  "splice": {
+    "id": "splice",
+    "term": "splice()",
+    "short_description": "配列の要素を削除・挿入するメソッド",
+    "context_description": "`Array.splice()` は配列の要素を追加・削除・置換します。`splice(index, deleteCount)` で `index` 番目から `deleteCount` 個の要素を削除します。`splice(2, 1)` はインデックス2の要素を1つ削除します。filterと異なり、元の配列を直接変更します（破壊的メソッド）。",
+    "prompt_usage": "「splice(index, 1)でインデックスを指定して質問を削除してください」のように使います",
+    "common_misunderstanding": "spliceは元の配列を変更します（破壊的）。コピーを残す必要がある場合はfilterを使いましょう",
+    "category": "JavaScript基礎",
+    "related_terms": ["array_filter", "index", "javascript"]
+  },
+  "data_binding": {
+    "id": "data_binding",
+    "term": "データバインディング",
+    "short_description": "データとUIを同期させる考え方",
+    "context_description": "データバインディングはデータが変わったら自動的にUIに反映され、UIの操作がデータに反映される仕組みです。ReactやVueなどのフレームワークが自動的に行います。素のJavaScriptでは手動で実装する必要があります。削除後に `renderAll()` を呼び出してUIを再描画するのも、データバインディングの手動実装です。",
+    "prompt_usage": "「データを更新するたびにrenderAll()を呼んでUIと同期してください」のように使います",
+    "common_misunderstanding": "データを変更してもUIは自動では変わりません。DOM操作で明示的に反映させる必要があります",
+    "category": "フロントエンドアーキテクチャ",
+    "related_terms": ["dom", "javascript", "local_storage"]
+  },
+  "admin": {
+    "id": "admin",
+    "term": "管理者画面",
+    "short_description": "一般ユーザーとは別の管理者専用ページ",
+    "context_description": "管理者画面は、コンテンツの削除・編集・ユーザー管理などを行うための専用ページです。一般ユーザーはアクセスできないようにアクセス制御（認証・認可）が必要です。URLに `/admin` のようなプレフィックスをつけるのが一般的なパターンです。",
+    "prompt_usage": "「/adminルートに管理者専用の一覧画面を追加してください」のように使います",
+    "common_misunderstanding": "URLを `/admin` にするだけでは保護になりません。ログイン認証が必須です（今回の学習では省略）",
+    "category": "アーキテクチャ",
+    "related_terms": ["routing", "access_control", "blueprint"]
+  },
+  "blueprint": {
+    "id": "blueprint",
+    "term": "Blueprint",
+    "short_description": "Flaskのルートをファイルごとに分ける仕組み",
+    "context_description": "Blueprintはルートやビュー関数をモジュールに分割して整理するFlaskの機能です。例えば管理者用のルートを `admin.py`、ユーザー用を `user.py` に分けられます。アプリが大きくなっても `app.py` を肥大化させずに管理できます。",
+    "prompt_usage": "「adminのルートをBlueprint化してroutes/admin.pyに分割してください」のように使います",
+    "common_misunderstanding": "BlueprintはFlaskアプリに `app.register_blueprint(bp)` で登録しないと有効になりません",
+    "category": "Flask応用",
+    "related_terms": ["routing", "flask", "admin"]
+  },
+  "access_control": {
+    "id": "access_control",
+    "term": "アクセス制御",
+    "short_description": "誰がどのページにアクセスできるかを制限する仕組み",
+    "context_description": "アクセス制御は認証（本人確認）と認可（権限確認）で成り立ちます。ログイン済みかの確認が認証、管理者かどうかの確認が認可です。Flaskでは `flask-login` ライブラリや、セッションを使った独自実装で実現できます。",
+    "prompt_usage": "「ログインチェックをデコレータとして実装してください」のように使います",
+    "common_misunderstanding": "フロントエンドだけで隠してもAPIを直接叩けばアクセスできます。バックエンドで必ずチェックが必要です",
+    "category": "セキュリティ",
+    "related_terms": ["admin", "routing", "blueprint"]
+  },
+  "traceback": {
+    "id": "traceback",
+    "term": "トレースバック",
+    "short_description": "エラーが発生するまでの処理の追跡情報",
+    "context_description": "トレースバックはPythonのエラーが発生したとき、どのファイルの何行目を経由してエラーに至ったかを示す情報です。一番下の行に実際のエラーメッセージがあります。「File \\\"app.py\\\", line 10」のように書かれているため、その行を確認するとエラーの原因が分かります。",
+    "prompt_usage": "「以下のトレースバックを確認して原因と修正方法を教えてください」のように使います",
+    "common_misunderstanding": "トレースバックは怖く見えますが、上から読む必要はありません。最後の数行に集中しましょう",
+    "category": "デバッグ",
+    "related_terms": ["debug_mode", "500_error"]
+  },
+  "debug_mode": {
+    "id": "debug_mode",
+    "term": "デバッグモード",
+    "short_description": "開発中のエラー詳細を表示するFlaskの設定",
+    "context_description": "Flaskのデバッグモード（`debug=True`）はコード変更時の自動再起動と、ブラウザでの詳細エラー表示を有効にします。エラーが起きたときブラウザ上でインタラクティブにデバッグもできます。本番環境では必ず `debug=False` にしてください。セキュリティリスクになります。",
+    "prompt_usage": "「デバッグモードで確認したエラーを報告しますので修正してください」のように使います",
+    "common_misunderstanding": "デバッグモードを本番で使うと、エラー情報（コードの内容等）が外部に漏れます",
+    "category": "開発環境",
+    "related_terms": ["traceback", "flask", "localhost"]
+  },
+  "500_error": {
+    "id": "500_error",
+    "term": "500エラー（Internal Server Error）",
+    "short_description": "サーバー側でエラーが発生したときのHTTPステータス",
+    "context_description": "500エラーはサーバー（Pythonコード）でエラーが発生したことを示します。原因はPythonの例外（KeyError, AttributeError等）がほとんどです。デバッグモードでは詳細なトレースバックが表示されます。本番環境では汎用エラーページのみ表示されるため、ログの確認が必要です。",
+    "prompt_usage": "「500エラーのトレースバックを貼りますので原因を特定してください」のように使います",
+    "common_misunderstanding": "500はサーバー側の問題です。404（ページが見つからない）や400（リクエストが不正）と区別しましょう",
+    "category": "デバッグ",
+    "related_terms": ["traceback", "debug_mode", "404_error"]
+  },
+  "404_error": {
+    "id": "404_error",
+    "term": "404エラー（Not Found）",
+    "short_description": "URLに対応するページが存在しないときのHTTPステータス",
+    "context_description": "404エラーはアクセスしたURLに対応するルートが存在しないことを示します。FlaskではURLのスペルミス、ルートの未定義、Blueprint未登録などが原因です。`@app.errorhandler(404)` で独自の404ページを作ることもできます。",
+    "prompt_usage": "「/profileにアクセスすると404になります。ルートを追加してください」のように使います",
+    "common_misunderstanding": "404はURLが間違っているか、Flaskにそのルートが登録されていない場合に発生します",
+    "category": "デバッグ",
+    "related_terms": ["routing", "500_error", "traceback"]
+  },
+  "deploy": {
+    "id": "deploy",
+    "term": "デプロイ",
+    "short_description": "アプリをインターネットに公開すること",
+    "context_description": "デプロイとは作成したアプリをサーバーにアップロードして、インターネット上でアクセスできる状態にすることです。ローカルの `localhost:5000` で動くアプリを、世界中からアクセスできるURLで公開します。Renderなどのクラウドサービスを使うと比較的簡単にデプロイできます。",
+    "prompt_usage": "「Renderにデプロイするためのrequirements.txtとProcfileを作成してください」のように使います",
+    "common_misunderstanding": "ローカルで動いてもデプロイ環境で動かないことがあります。requirements.txtに全ての依存関係を書くことが重要です",
+    "category": "インフラ",
+    "related_terms": ["github", "render", "requirements_txt", "procfile"]
+  },
+  "github": {
+    "id": "github",
+    "term": "GitHub",
+    "short_description": "Gitリポジトリをクラウドで管理するサービス",
+    "context_description": "GitHubはGitのリポジトリをインターネット上で管理・共有するサービスです。コードのバージョン管理、チームでの協業、デプロイ連携など多くの用途に使われます。RenderやHerokuなどのホスティングサービスは、GitHubのリポジトリに連携してデプロイを自動化できます。",
+    "prompt_usage": "「GitHubにpushするためのgit initからの手順を教えてください」のように使います",
+    "common_misunderstanding": "GitとGitHubは別物です。Gitはバージョン管理システム、GitHubはそれをホスティングするサービスです",
+    "category": "ツール",
+    "related_terms": ["deploy", "render"]
+  },
+  "render": {
+    "id": "render",
+    "term": "Render",
+    "short_description": "FlaskアプリをデプロイできるPaaSサービス",
+    "context_description": "RenderはWebアプリを簡単にデプロイできるクラウドプラットフォームです。GitHubリポジトリを連携すると、pushのたびに自動デプロイされます。無料プランでもFlaskアプリを公開できます。Procfileでサーバーの起動コマンドを指定します。",
+    "prompt_usage": "「Renderでデプロイできるようにgunicornを設定してください」のように使います",
+    "common_misunderstanding": "無料プランはアクセスがないと自動でスリープします。最初のアクセスに少し時間がかかることがあります",
+    "category": "インフラ",
+    "related_terms": ["deploy", "github", "procfile", "requirements_txt"]
+  },
+  "requirements_txt": {
+    "id": "requirements_txt",
+    "term": "requirements.txt",
+    "short_description": "必要なPythonパッケージを列挙したファイル",
+    "context_description": "requirements.txtはプロジェクトで使うPythonパッケージを一覧するファイルです。デプロイ先やチームメンバーがこのファイルを使って同じ環境を再現できます。`pip install -r requirements.txt` でまとめてインストールできます。`pip freeze > requirements.txt` で現在の環境から生成できます。",
+    "prompt_usage": "「requirements.txtにpsycopg2-binaryを追加してください」のように使います",
+    "common_misunderstanding": "requirements.txtを更新してもローカルには自動インストールされません。`pip install -r requirements.txt` の実行が必要です",
+    "category": "インフラ",
+    "related_terms": ["deploy", "render", "procfile"]
+  },
+  "procfile": {
+    "id": "procfile",
+    "term": "Procfile",
+    "short_description": "Renderがアプリを起動するためのコマンドを記述するファイル",
+    "context_description": "ProcfileはHeroku/Renderなどのホスティングサービスがアプリを起動するためのコマンドを記述するファイルです。`web: gunicorn app:app` と書くと、Renderは `gunicorn app:app` コマンドでアプリを起動します。拡張子がなく、ファイル名は正確に `Procfile` です。",
+    "prompt_usage": "「Procfileにgunicornの起動コマンドを設定してください」のように使います",
+    "common_misunderstanding": "Procfileは `procfile` や `procfile.txt` では認識されません。大文字Pの `Procfile` が正確な名前です",
+    "category": "インフラ",
+    "related_terms": ["deploy", "render", "requirements_txt"]
+  },
+  "environment_variable": {
+    "id": "environment_variable",
+    "term": "環境変数",
+    "short_description": "OSやクラウドサービスで設定するキー・バリューのデータ",
+    "context_description": "環境変数はアプリの設定値（APIキー、DB接続文字列等）をコードの外部で管理する仕組みです。Pythonでは `os.environ.get('KEY')` で読み取ります。Renderの管理画面で設定できます。パスワードなどの機密情報をコードに直書きしないために重要です。",
+    "prompt_usage": "「SECRET_KEYを環境変数から読み込むように変更してください」のように使います",
+    "common_misunderstanding": "環境変数をコードに直書き（ハードコード）するとGitHubに漏れる危険があります。`.env` ファイルは `.gitignore` に追加しましょう",
+    "category": "セキュリティ・インフラ",
+    "related_terms": ["deploy", "render", "github"]
+  }
+}

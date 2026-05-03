@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}ホーム | DevLearn{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1 class="hero-title">質問共有アプリを作りながら<br>Webアプリ開発を学ぼう</h1>
+  <p class="hero-subtitle">9ステップで、HTMLからデプロイまで。初心者でも迷わない1タスク1画面設計。</p>
+  <div class="hero-stats" id="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num" id="stat-done">0</span>
+      <span class="stat-label">完了</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">{{ lessons | length }}</span>
+      <span class="stat-label">全ステップ</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="stat-terms">0</span>
+      <span class="stat-label">用語習得</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-header">
+  <h2 class="section-title">学習ステップ</h2>
+  <a href="/terms" class="btn btn-ghost btn-sm">用語集を見る &rarr;</a>
+</div>
+
+<div class="lessons-grid">
+  {% for lesson in lessons %}
+  <div class="lesson-card" id="lesson-card-{{ lesson.id }}" data-lesson-id="{{ lesson.id }}">
+    <div class="lesson-card-header">
+      <span class="lesson-number">Step {{ lesson.id }}</span>
+      <span class="lesson-badge badge-{{ lesson.category }}">{{ lesson.category }}</span>
+      <span class="lesson-status-icon" id="status-{{ lesson.id }}"></span>
+    </div>
+    <h3 class="lesson-card-title">{{ lesson.title }}</h3>
+    <p class="lesson-card-subtitle">{{ lesson.subtitle }}</p>
+    <p class="lesson-card-desc">{{ lesson.description[:60] }}...</p>
+    <div class="lesson-card-meta">
+      <span class="meta-time">&#9201; 約{{ lesson.estimated_minutes }}分</span>
+      <span class="meta-checks">&#9989; {{ lesson.check_items | length }}項目</span>
+    </div>
+    <div class="lesson-card-footer">
+      <a href="/lesson/{{ lesson.id }}" class="btn btn-primary btn-block" id="btn-{{ lesson.id }}">学習を始める</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="quick-access">
+  <h2 class="section-title">クイックアクセス</h2>
+  <div class="quick-grid">
+    <a href="/terms" class="quick-card">
+      <div class="quick-icon">&#128218;</div>
+      <div class="quick-title">用語集</div>
+      <div class="quick-desc">専門用語を一覧で確認</div>
+    </a>
+    <a href="/prompts" class="quick-card">
+      <div class="quick-icon">&#128172;</div>
+      <div class="quick-title">プロンプト補助</div>
+      <div class="quick-desc">Claude Codeへの指示文を作る</div>
+    </a>
+    <a href="/errors" class="quick-card">
+      <div class="quick-icon">&#9888;</div>
+      <div class="quick-title">エラー解説</div>
+      <div class="quick-desc">よくあるエラーの対処法</div>
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const progress = JSON.parse(localStorage.getItem('devlearn_progress') || '{}');
+    const completed = progress.completed_lessons || [];
+    const viewedTerms = progress.viewed_terms || [];
+
+    document.getElementById('stat-done').textContent = completed.length;
+    document.getElementById('stat-terms').textContent = viewedTerms.length;
+
+    completed.forEach(function(id) {
+      const card = document.getElementById('lesson-card-' + id);
+      const icon = document.getElementById('status-' + id);
+      const btn = document.getElementById('btn-' + id);
+      if (card) card.classList.add('completed');
+      if (icon) icon.textContent = '✓';
+      if (btn) btn.textContent = '復習する';
+    });
+  });
+</script>
+{% endblock %}

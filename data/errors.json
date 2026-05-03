@@ -1,0 +1,142 @@
+[
+  {
+    "id": "e01",
+    "name": "TemplateNotFound",
+    "display_name": "テンプレートが見つからない",
+    "error_type": "Jinja2 / Flask",
+    "typical_message": "jinja2.exceptions.TemplateNotFound: index.html",
+    "what_happened": "Flaskが `render_template('index.html')` を呼んだとき、templatesフォルダに該当ファイルが存在しなかった",
+    "causes": [
+      "templatesフォルダが作られていない",
+      "ファイル名のスペルが違う（例: Index.html vs index.html）",
+      "templatesフォルダの場所がapp.pyと同じ階層にない",
+      "ファイルの拡張子が .htm になっている"
+    ],
+    "related_terms": ["template", "render_template", "flask"],
+    "files_to_check": ["app.py（render_templateの引数）", "templatesフォルダの存在", "templates/ファイル名"],
+    "fix_prompt": "以下のエラーが発生しています。\n\nエラー: `jinja2.exceptions.TemplateNotFound: [ファイル名]`\nroute: `/`\n\nrender_templateで指定しているファイル名とtemplatesフォルダ内の実際のファイル名が一致しているか確認して、必要なら修正してください。templatesフォルダの場所もapp.pyと同じ階層にあるか確認してください。",
+    "difficulty": "初級"
+  },
+  {
+    "id": "e02",
+    "name": "ModuleNotFoundError: flask",
+    "display_name": "Flaskがインストールされていない",
+    "error_type": "Python / 環境",
+    "typical_message": "ModuleNotFoundError: No module named 'flask'",
+    "what_happened": "Pythonがflaskパッケージを見つけられない。インストールされていないか、別の仮想環境にインストールされている",
+    "causes": [
+      "pip install flask をまだ実行していない",
+      "仮想環境を使っている場合、その環境が有効化されていない",
+      "python と pip のバージョンが食い違っている（python3 と pip3 の使い分け）"
+    ],
+    "related_terms": ["flask", "localhost"],
+    "files_to_check": ["ターミナル（pip listでflaskが入っているか確認）"],
+    "fix_prompt": "エラー: `ModuleNotFoundError: No module named 'flask'`\n\nFlaskのインストールを確認して、必要なら install コマンドを教えてください。仮想環境を使っている場合の確認方法も合わせて教えてください。",
+    "difficulty": "初級"
+  },
+  {
+    "id": "e03",
+    "name": "405 Method Not Allowed",
+    "display_name": "許可されていないHTTPメソッド",
+    "error_type": "Flask / HTTP",
+    "typical_message": "405 Method Not Allowed: The method is not allowed for the requested URL.",
+    "what_happened": "POSTリクエストが来たが、そのルートはGETしか受け付けない設定になっている",
+    "causes": [
+      "@app.route('/ask') に methods=['POST'] を書き忘れている",
+      "フォームの action 先のルートが間違っている",
+      "HTMLの form タグに method=\"POST\" を書き忘れている"
+    ],
+    "related_terms": ["post", "get", "routing", "form"],
+    "files_to_check": ["app.py（@app.routeのmethods引数）", "templates/index.html（formのmethod属性とaction属性）"],
+    "fix_prompt": "エラー: `405 Method Not Allowed`\nURL: `/ask`\n\napp.pyの `/ask` ルートに `methods=['POST']` が設定されているか確認して、設定されていなければ追加してください。合わせてHTMLフォームの method と action も確認してください。",
+    "difficulty": "初級"
+  },
+  {
+    "id": "e04",
+    "name": "ReferenceError: xxx is not defined",
+    "display_name": "JavaScriptで未定義の変数・関数を参照している",
+    "error_type": "JavaScript",
+    "typical_message": "ReferenceError: deleteQuestion is not defined",
+    "what_happened": "JavaScriptで存在しない関数や変数を呼び出そうとした",
+    "causes": [
+      "関数名のスペルミス",
+      "関数定義より前に呼び出している",
+      "関数を別のscriptタグや別ファイルで定義しているが読み込まれていない",
+      "スコープの問題（let/constで定義した変数をブロック外で使おうとしている）"
+    ],
+    "related_terms": ["javascript", "dom", "event_listener"],
+    "files_to_check": ["templates/index.html（scriptタグ内）", "static/js/main.js（外部JSファイルを使っている場合）"],
+    "fix_prompt": "ブラウザのコンソールで以下のエラーが出ています。\n\nエラー: `ReferenceError: [関数名] is not defined`\n発生箇所: （どのボタンを押したときか書いてください）\n\nJavaScriptの関数定義のスペルと、呼び出し名が一致しているか確認して修正してください。",
+    "difficulty": "初級"
+  },
+  {
+    "id": "e05",
+    "name": "UndefinedError: 'questions' is undefined",
+    "display_name": "テンプレートに変数が渡されていない",
+    "error_type": "Jinja2",
+    "typical_message": "jinja2.exceptions.UndefinedError: 'questions' is undefined",
+    "what_happened": "テンプレート内で `{{ questions }}` を参照しているが、render_templateで渡されていない",
+    "causes": [
+      "render_template('index.html') のように変数を渡していない",
+      "変数名のスペルが違う（questionsとquestion等）",
+      "早期リターンのパスでrender_templateに変数を渡していない"
+    ],
+    "related_terms": ["template_variable", "jinja", "render_template"],
+    "files_to_check": ["app.py（render_templateの第2引数以降）", "templates/index.html（{{ }}で参照している変数名）"],
+    "fix_prompt": "エラー: `jinja2.exceptions.UndefinedError: '[変数名]' is undefined`\nテンプレート: `index.html`\n\napp.pyの該当ルートのrender_templateで変数を渡しているか確認して、渡していなければ追加してください。",
+    "difficulty": "初級"
+  },
+  {
+    "id": "e06",
+    "name": "SyntaxError in JSON.parse()",
+    "display_name": "localStorageのJSONが壊れている",
+    "error_type": "JavaScript",
+    "typical_message": "SyntaxError: Unexpected token u in JSON at position 0",
+    "what_happened": "localStorageから取得した値がnull（キーが存在しない）か、不正なJSON文字列だった",
+    "causes": [
+      "localStorageに保存する前にgetItemを呼んでいる（まだキーがない）",
+      "JSON.stringifyせずに直接オブジェクトを保存してしまった（[object Object]として保存される）",
+      "手動でlocalStorageの値を編集して壊れた"
+    ],
+    "related_terms": ["local_storage", "json", "parse", "stringify"],
+    "files_to_check": ["ブラウザの開発者ツール > Application > Local Storage", "templates/index.html（loadQuestionsとsaveQuestionsの実装）"],
+    "fix_prompt": "ブラウザのコンソールエラー: `SyntaxError: Unexpected token in JSON`\n\n`loadQuestions()` 関数で `localStorage.getItem()` がnullの場合に空配列を返すようにしてください。また `saveQuestions()` 関数でJSON.stringifyを使って保存しているか確認してください。",
+    "difficulty": "初級"
+  },
+  {
+    "id": "e07",
+    "name": "Application failed to start (Render)",
+    "display_name": "Renderでアプリが起動しない",
+    "error_type": "デプロイ / Render",
+    "typical_message": "Your service failed to start. Check logs for details.",
+    "what_happened": "RenderのサーバーでFlaskアプリの起動コマンドが失敗した",
+    "causes": [
+      "Procfileの内容が間違っている（gunicorn app:appのappがファイル名や変数名と一致していない）",
+      "requirements.txtにgunicornが含まれていない",
+      "requirements.txtにflaskが含まれていない",
+      "app.pyに構文エラーがある",
+      "依存パッケージのバージョンが競合している"
+    ],
+    "related_terms": ["deploy", "render", "procfile", "requirements_txt"],
+    "files_to_check": ["Procfile（コマンドのスペル確認）", "requirements.txt（flask, gunicornの記載）", "Renderのログ画面"],
+    "fix_prompt": "Renderのデプロイでアプリが起動しません。\n\nRenderのログに以下のエラーが出ています：\n（ログをここに貼り付けてください）\n\nProcfileとrequirements.txtを確認して、Renderで起動できるように修正してください。",
+    "difficulty": "中級"
+  },
+  {
+    "id": "e08",
+    "name": "KeyError",
+    "display_name": "辞書に存在しないキーへのアクセス",
+    "error_type": "Python",
+    "typical_message": "KeyError: 'title'",
+    "what_happened": "辞書（dict）に存在しないキーを `dict['key']` の形でアクセスしようとした",
+    "causes": [
+      "フォームのname属性と、request.form['key']のキー名が違う",
+      "辞書のキー名のスペルミス",
+      ".get()を使わずに[]でアクセスしていて、キーが存在しない場合がある"
+    ],
+    "related_terms": ["post", "form", "traceback"],
+    "files_to_check": ["app.py（request.form[]のキー名）", "templates/index.html（inputのname属性）"],
+    "fix_prompt": "エラー: `KeyError: '[キー名]'`\nファイル: app.py\n\n`request.form['[キー名]']` の部分を `request.form.get('[キー名]', '')` に変更してください。またHTMLフォームのname属性とキー名が一致しているか確認してください。",
+    "difficulty": "初級"
+  }
+]

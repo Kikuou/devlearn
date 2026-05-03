@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ term.term }} | 用語集 | DevLearn{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+  <div class="breadcrumb">
+    <a href="/">ホーム</a> &rsaquo;
+    <a href="/terms">用語集</a> &rsaquo;
+    <span>{{ term.term }}</span>
+  </div>
+
+  <div class="detail-header">
+    <span class="term-category-badge large">{{ term.category }}</span>
+    <h1 class="detail-title">{{ term.term }}</h1>
+    <p class="detail-short">{{ term.short_description }}</p>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-main">
+
+      <section class="detail-section">
+        <h2 class="detail-section-title">&#128221; 詳しい説明</h2>
+        <p class="detail-text">{{ term.context_description }}</p>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="detail-section-title">&#128172; Claude Codeへの指示での使い方</h2>
+        <div class="prompt-usage-box">
+          <p class="prompt-usage-text">{{ term.prompt_usage }}</p>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="detail-section-title">&#9888; よくある誤解</h2>
+        <div class="misunderstanding-box">
+          <p class="misunderstanding-text">{{ term.common_misunderstanding }}</p>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="detail-sidebar">
+      {% if related %}
+      <div class="sidebar-card">
+        <h3 class="sidebar-heading">&#128279; 関連用語</h3>
+        <ul class="related-term-list">
+          {% for key, rel in related.items() %}
+          <li>
+            <a href="/terms/{{ key }}" class="related-term-link">
+              <strong>{{ rel.term }}</strong>
+              <span>{{ rel.short_description }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="sidebar-card">
+        <a href="/terms" class="btn btn-ghost btn-block">&larr; 用語集に戻る</a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const termId = '{{ term.id }}';
+  const progress = JSON.parse(localStorage.getItem('devlearn_progress') || '{}');
+  if (!progress.viewed_terms) progress.viewed_terms = [];
+  if (!progress.viewed_terms.includes(termId)) {
+    progress.viewed_terms.push(termId);
+    localStorage.setItem('devlearn_progress', JSON.stringify(progress));
+  }
+});
+</script>
+{% endblock %}

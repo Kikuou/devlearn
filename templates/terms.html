@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}用語集 | DevLearn{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">&#128218; 用語集</h1>
+  <p class="page-desc">Webアプリ開発でよく使う専門用語を解説します。クリックすると詳細が見られます。</p>
+</div>
+
+<div class="terms-filter">
+  <a href="/terms" class="filter-btn {% if not selected_category %}active{% endif %}">すべて</a>
+  {% for cat in categories %}
+  <a href="/terms?category={{ cat }}" class="filter-btn {% if selected_category == cat %}active{% endif %}">{{ cat }}</a>
+  {% endfor %}
+</div>
+
+<div class="terms-grid">
+  {% for key, term in terms.items() %}
+  <a href="/terms/{{ key }}" class="term-card" id="tc-{{ key }}">
+    <div class="term-card-header">
+      <span class="term-category-badge">{{ term.category }}</span>
+    </div>
+    <h3 class="term-name">{{ term.term }}</h3>
+    <p class="term-short">{{ term.short_description }}</p>
+    <div class="term-card-footer">
+      <span class="term-link-hint">詳細を見る &rarr;</span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const progress = JSON.parse(localStorage.getItem('devlearn_progress') || '{}');
+  const viewed = progress.viewed_terms || [];
+  viewed.forEach(function(id) {
+    const card = document.getElementById('tc-' + id);
+    if (card) card.classList.add('term-viewed');
+  });
+});
+</script>
+{% endblock %}

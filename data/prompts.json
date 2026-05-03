@@ -1,0 +1,90 @@
+[
+  {
+    "id": "p01",
+    "lesson_id": 1,
+    "goal": "FlaskでHTMLページを表示する",
+    "situation": "Flaskを初めて起動してindex.htmlを表示したい",
+    "prompt": "# Flask アプリの初期セットアップ\n\n## 目的\nFlaskアプリを起動して、ブラウザに index.html を表示できるようにしてください。\n\n## 変更対象ファイル\n- `app.py`（新規作成）\n- `templates/index.html`（新規作成）\n\n## 実装内容\n1. Flask アプリを初期化する\n2. `/` ルートで `templates/index.html` を返す `index()` 関数を定義する\n3. `debug=True` でサーバーを起動する\n4. `templates/index.html` は基本的なHTMLを含む（タイトルと h1 タグのみで構わない）\n\n## 変更してはいけない範囲\n- なし（新規作成のため）\n\n## 動作確認項目\n- `python app.py` でエラーなく起動する\n- `http://localhost:5000` にアクセスするとページが表示される\n- ターミナルに `Running on http://127.0.0.1:5000` と出力される",
+    "tags": ["flask", "routing", "template", "初心者向け"]
+  },
+  {
+    "id": "p02",
+    "lesson_id": 2,
+    "goal": "質問投稿フォームを作る",
+    "situation": "タイトルと本文を入力してPOST送信できるフォームを実装したい",
+    "prompt": "# 質問投稿フォームの実装\n\n## 目的\nユーザーが質問のタイトルと本文を入力し、POSTで送信できるフォームを実装してください。\n\n## 変更対象ファイル\n- `templates/index.html`（フォーム追加）\n- `app.py`（POSTルート追加）\n\n## 実装内容\n1. `index.html` に `<form method=\"POST\" action=\"/ask\">` を追加する\n2. `name=\"title\"` のinputタグと `name=\"body\"` のtextareaタグを追加する\n3. submitボタンを追加する\n4. `app.py` に `/ask` ルート（methods=['POST']）を追加する\n5. `request.form.get('title')` と `request.form.get('body')` でデータを取得する\n6. 取得後はトップページにリダイレクトする（`redirect('/')`）\n\n## 変更してはいけない範囲\n- 既存の `/` ルートの処理は変えない\n\n## 動作確認項目\n- フォームに入力して送信するとターミナルにデータが出力される\n- 送信後にトップページに戻る\n- フォームが空の場合は送信されない（required属性）",
+    "tags": ["form", "post", "input", "redirect"]
+  },
+  {
+    "id": "p03",
+    "lesson_id": 3,
+    "goal": "JavaScriptでページリロードなしに質問を追加する",
+    "situation": "フォームの送信をJavaScriptで制御して動的に要素を追加したい",
+    "prompt": "# JavaScriptによる動的要素追加\n\n## 目的\nフォームのsubmitイベントをJavaScriptで処理し、ページをリロードせずに質問カードをリストに追加してください。\n\n## 変更対象ファイル\n- `templates/index.html`（scriptタグ追加）\n\n## 実装内容\n1. フォームに `id=\"question-form\"` を追加する\n2. タイトル input に `id=\"title\"` を追加する\n3. 本文 textarea に `id=\"body\"` を追加する\n4. 質問を追加する先に `id=\"question-list\"` のdivを追加する\n5. scriptタグで以下を実装する：\n   - `form.addEventListener('submit', ...)` で送信を処理\n   - `e.preventDefault()` でページ遷移をキャンセル\n   - 入力値を取得して div 要素を作成\n   - `question-list` に追加\n   - フォームをリセット（`form.reset()`）\n\n## 変更してはいけない範囲\n- Flaskのルート処理（app.py）は変更しない\n\n## 動作確認項目\n- 送信ボタンを押してもページがリロードされない\n- 入力内容がリストに追加される\n- 送信後に入力欄が空になる",
+    "tags": ["javascript", "dom", "event_listener", "submit"]
+  },
+  {
+    "id": "p04",
+    "lesson_id": 4,
+    "goal": "Flaskからテンプレートへデータを渡して一覧表示する",
+    "situation": "Pythonのリストをテンプレートに渡してJinjaのfor文で一覧を表示したい",
+    "prompt": "# Flaskからテンプレートへのデータ渡しと一覧表示\n\n## 目的\nFlask側でquestionsリストを管理し、Jinjaテンプレートのfor文でトップページに一覧表示してください。\n\n## 変更対象ファイル\n- `app.py`（グローバルリスト追加、render_templateにquestions渡す）\n- `templates/index.html`（Jinjaのfor文追加）\n\n## 実装内容\n1. `app.py` のグローバルスコープに `questions = []` を定義する\n2. `/ask` POSTルートで `questions.append({'title': title, 'body': body})` する\n3. `/` ルートで `render_template('index.html', questions=questions)` とする\n4. `index.html` に `{% if questions %}...{% else %}...{% endif %}` を追加する\n5. `{% for q in questions %}` で各質問を `<div class=\"question-card\">` に表示する\n6. 質問がないとき「まだ質問がありません」と表示する\n\n## 変更してはいけない範囲\n- フォームのHTMLは壊さない\n- JavaScriptの処理は削除しない\n\n## 動作確認項目\n- フォームから投稿するとトップページに質問が表示される\n- 複数投稿で複数表示される\n- 質問ゼロ件のときにメッセージが表示される",
+    "tags": ["jinja", "template_variable", "for_loop", "render_template"]
+  },
+  {
+    "id": "p05",
+    "lesson_id": 5,
+    "goal": "質問をlocalStorageに保存して永続化する",
+    "situation": "リロードしても質問が消えないようにlocalStorageで保存・復元したい",
+    "prompt": "# localStorageによる質問の永続化\n\n## 目的\n質問データをブラウザのlocalStorageに保存し、ページリロード後も質問が表示されるようにしてください。\n\n## 変更対象ファイル\n- `templates/index.html` 内の JavaScript部分\n\n## 実装内容\n1. `saveQuestions(questions)` 関数: `JSON.stringify()` してlocalStorageに保存\n2. `loadQuestions()` 関数: localStorageから取得し `JSON.parse()` して返す。データがなければ空配列\n3. `renderQuestion(q, index)` 関数: 質問カードDOMを生成して返す\n4. `renderAll()` 関数: question-listを空にして全質問を再描画\n5. `DOMContentLoaded` イベントで `loadQuestions()` → `renderAll()` を呼ぶ\n6. フォームsubmit時にquestionsに追加 → `saveQuestions()` → `renderAll()`\n\n## 変更してはいけない範囲\n- Flaskのルート処理（app.py）は変更しない\n- HTMLのフォーム構造は変えない\n\n## 動作確認項目\n- 質問を投稿後にリロードしても消えない\n- 開発者ツール > Application > Local Storage でデータを確認できる\n- データが `[{\"title\":\"...\",\"body\":\"...\"}]` 形式で保存されている",
+    "tags": ["local_storage", "json", "stringify", "parse"]
+  },
+  {
+    "id": "p06",
+    "lesson_id": 6,
+    "goal": "質問カードに削除ボタンを追加して削除機能を実装する",
+    "situation": "各質問に削除ボタンを付けて、クリックでlocalStorageから削除したい",
+    "prompt": "# 質問削除機能の実装\n\n## 目的\n各質問カードに削除ボタンを追加し、クリックするとquestionsから除去してlocalStorageも更新してください。\n\n## 変更対象ファイル\n- `templates/index.html` 内の JavaScript部分\n\n## 実装内容\n1. `renderQuestion(q, index)` を更新して削除ボタンを追加する\n   - `<button onclick=\"deleteQuestion(${index})\">削除</button>`\n2. `deleteQuestion(index)` 関数を実装する\n   - `questions.splice(index, 1)` または `questions.filter` で該当要素を削除\n   - `saveQuestions(questions)` でlocalStorageを更新\n   - `renderAll()` で画面を再描画\n3. 削除後のindexずれを防ぐために必ず `renderAll()` を呼ぶ\n\n## 変更してはいけない範囲\n- 既存のloadQuestions/saveQuestions関数は変えない\n- フォームのsubmit処理は変えない\n\n## 動作確認項目\n- 削除ボタンを押すと該当質問が消える\n- リロードしても削除されたままになっている\n- 他の質問に影響がない",
+    "tags": ["array_filter", "splice", "index", "local_storage"]
+  },
+  {
+    "id": "p07",
+    "lesson_id": 7,
+    "goal": "管理者用ページ（/admin）を追加する",
+    "situation": "一般ページとは別に管理者向けの質問一覧ページを作りたい",
+    "prompt": "# 管理者画面の追加\n\n## 目的\n`/admin` ルートに管理者専用の質問一覧ページを追加してください。\n\n## 変更対象ファイル\n- `app.py`（adminルート追加）\n- `templates/admin.html`（新規作成）\n\n## 実装内容\n1. `app.py` に `@app.route('/admin')` を追加する\n2. `questions` をテンプレートに渡す\n3. `templates/admin.html` を作成する：\n   - 「管理者画面」と明示するタイトル\n   - 投稿数（`{{ questions|length }}`）を表示\n   - questions の一覧（タイトルのみで可）\n   - `loop.index0` を使った削除リンク: `/admin/delete/{{ loop.index0 }}`\n   - 一般ユーザー画面へのリンク\n\n## 変更してはいけない範囲\n- 既存の `/` および `/ask` ルートは変更しない\n- index.htmlは変更しない\n\n## 動作確認項目\n- `http://localhost:5000/admin` にアクセスできる\n- 投稿数が正しく表示される\n- 「ユーザー画面へ」リンクがトップページに戻れる",
+    "tags": ["routing", "admin", "blueprint", "jinja"]
+  },
+  {
+    "id": "p08",
+    "lesson_id": 8,
+    "goal": "エラーの原因をトレースバックから特定して修正する",
+    "situation": "エラーが発生した。トレースバックを読んで原因を特定・修正したい",
+    "prompt": "# エラーの調査と修正依頼\n\n## 目的\n以下のエラーを修正してください。\n\n## 発生しているエラー\n（ここにターミナルまたはブラウザのエラーメッセージを貼り付けてください）\n```\n[エラーメッセージをここに貼り付け]\n```\n\n## エラーが発生する操作\n（例：フォームから質問を投稿したとき）\n\n## 変更対象ファイル\n（エラーに記載のファイル名を確認して記載してください）\n\n## 試したこと\n（例：テンプレートファイルの存在を確認した。スペルミスは見当たらない）\n\n## 変更してはいけない範囲\n- エラーに無関係な部分は変えないでください\n\n## 動作確認項目\n- エラーが発生しなくなる\n- 既存の機能が引き続き動作する",
+    "tags": ["traceback", "debug_mode", "500_error"]
+  },
+  {
+    "id": "p09",
+    "lesson_id": 9,
+    "goal": "Renderにデプロイするための設定ファイルを作る",
+    "situation": "requirements.txtとProcfileを作りRenderにデプロイできる状態にしたい",
+    "prompt": "# Renderデプロイの準備\n\n## 目的\nRenderでFlaskアプリをデプロイできるよう、必要なファイルを整備してください。\n\n## 変更対象ファイル\n- `requirements.txt`（新規作成または更新）\n- `Procfile`（新規作成）\n- `app.py`（debug=False、環境変数対応）\n\n## 実装内容\n1. `requirements.txt` に `flask` と `gunicorn` を記載する\n2. `Procfile` に `web: gunicorn app:app` を記載する（拡張子なし、大文字P）\n3. `app.py` の `debug=True` を `debug=os.environ.get('DEBUG', 'false').lower() == 'true'` に変更する\n4. `SECRET_KEY` は `os.environ.get('SECRET_KEY', 'dev-secret')` から読み込む\n\n## 変更してはいけない範囲\n- 既存のルートやビジネスロジックは変えない\n- HTMLテンプレートは変えない\n\n## 動作確認項目\n- `pip install -r requirements.txt` でエラーなくインストールできる\n- `gunicorn app:app` でエラーなく起動する\n- GitHubへpushしてRenderで「Deploy succeeded」が表示される",
+    "tags": ["deploy", "render", "requirements_txt", "procfile", "environment_variable"]
+  },
+  {
+    "id": "p10",
+    "lesson_id": null,
+    "goal": "新しいページ（ルート）を追加する",
+    "situation": "既存のアプリに新しいページを追加したい",
+    "prompt": "# 新規ページの追加\n\n## 目的\n既存のFlaskアプリに新しいページを追加してください。\n\n## 追加するページ\n- URLパス: `/（パスを入力）`\n- ページの内容:（どんな情報を表示したいか書いてください）\n\n## 変更対象ファイル\n- `app.py`（ルート追加）\n- `templates/（ページ名）.html`（新規作成）\n- （必要であれば）`templates/base.html`（ナビゲーションにリンク追加）\n\n## 実装内容\n1. `app.py` に `@app.route('/パス')` のルートを追加する\n2. テンプレートに渡すデータを準備する（不要なら `return render_template('ページ.html')` のみ）\n3. テンプレートを作成する（base.html を継承する場合は `{% extends 'base.html' %}` を使う）\n\n## 変更してはいけない範囲\n- 既存のルート処理は変更しない\n- 既存のテンプレートのレイアウトは崩さない\n\n## 動作確認項目\n- 新しいURLでページが表示される\n- 既存のページが引き続き動作する\n- ナビゲーションリンクから遷移できる（追加した場合）",
+    "tags": ["routing", "template", "flask"]
+  },
+  {
+    "id": "p11",
+    "lesson_id": null,
+    "goal": "フォームにバリデーションを追加する",
+    "situation": "フォームの入力値が不正なときにエラーメッセージを表示したい",
+    "prompt": "# フォームバリデーションの追加\n\n## 目的\nフォームの入力値を検証し、不正な場合はエラーメッセージをページに表示してください。\n\n## バリデーション内容\n（例：タイトルは必須、文字数は10文字以内など）\n\n## 変更対象ファイル\n- `app.py`（バリデーションロジック追加）\n- `templates/index.html`（エラーメッセージ表示追加）\n\n## 実装内容\n1. Flask側でバリデーションを実装する\n2. エラーがある場合はエラーメッセージをテンプレートに渡す\n3. テンプレートで `{% if error %}{{ error }}{% endif %}` でエラーを表示する\n\n## 変更してはいけない範囲\n- 正常系の処理は変えない\n\n## 動作確認項目\n- 不正な入力のときエラーメッセージが表示される\n- 正常な入力のときは通常通り処理される\n- エラーのとき入力内容がリセットされない（入力を保持）",
+    "tags": ["form", "post", "flask"]
+  }
+]

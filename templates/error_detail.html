@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ error.display_name }} | エラー解説 | DevLearn{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+  <div class="breadcrumb">
+    <a href="/">ホーム</a> &rsaquo;
+    <a href="/errors">エラー解説</a> &rsaquo;
+    <span>{{ error.display_name }}</span>
+  </div>
+
+  <div class="detail-header">
+    <div class="error-badges">
+      <span class="error-type-badge">{{ error.error_type }}</span>
+      <span class="error-difficulty difficulty-{{ error.difficulty }}">{{ error.difficulty }}</span>
+    </div>
+    <h1 class="detail-title">{{ error.display_name }}</h1>
+    <div class="error-message-box">
+      <code class="error-typical-message">{{ error.typical_message }}</code>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-main">
+
+      <section class="detail-section">
+        <h2 class="detail-section-title">&#128269; 何が起きているか</h2>
+        <p class="detail-text">{{ error.what_happened }}</p>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="detail-section-title">&#128161; 主な原因</h2>
+        <ul class="cause-list">
+          {% for cause in error.causes %}
+          <li class="cause-item">{{ cause }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="detail-section-title">&#128196; 確認すべきファイル</h2>
+        <ul class="files-list">
+          {% for file in error.files_to_check %}
+          <li class="file-item"><code>{{ file }}</code></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <div class="prompt-copy-header">
+          <h2 class="detail-section-title">&#128172; Claude Codeへの修正依頼プロンプト</h2>
+          <button class="btn btn-primary btn-sm" onclick="copyFixPrompt()">&#128203; コピー</button>
+        </div>
+        <p class="prompt-usage-note">このプロンプトにエラーメッセージを貼り付けてClaude Codeに送ってください。</p>
+        <div class="code-block-wrapper">
+          <pre class="code-block" id="fix-prompt-text">{{ error.fix_prompt }}</pre>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="detail-sidebar">
+      {% if related_terms %}
+      <div class="sidebar-card">
+        <h3 class="sidebar-heading">&#128218; 関連用語</h3>
+        <ul class="related-term-list">
+          {% for key, term in related_terms.items() %}
+          <li>
+            <a href="/terms/{{ key }}" class="related-term-link">
+              <strong>{{ term.term }}</strong>
+              <span>{{ term.short_description }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="sidebar-card">
+        <h3 class="sidebar-heading">&#128161; 対処のコツ</h3>
+        <ul class="tips-list">
+          <li>エラーの最後の行を先に読む</li>
+          <li>ファイル名と行番号を確認する</li>
+          <li>エラー全文をClaude Codeに貼る</li>
+          <li>「何をしようとしたか」も伝える</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <a href="/errors" class="btn btn-ghost btn-block">&larr; エラー一覧に戻る</a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function copyFixPrompt() {
+  const text = document.getElementById('fix-prompt-text').textContent;
+  navigator.clipboard.writeText(text).then(function() {
+    const btn = document.querySelector('.btn-primary.btn-sm');
+    btn.textContent = '✓ コピー済み';
+    setTimeout(function() { btn.textContent = '📋 コピー'; }, 2500);
+
+    const progress = JSON.parse(localStorage.getItem('devlearn_progress') || '{}');
+    if (!progress.checked_errors) progress.checked_errors = [];
+    const eid = '{{ error.id }}';
+    if (!progress.checked_errors.includes(eid)) progress.checked_errors.push(eid);
+    localStorage.setItem('devlearn_progress', JSON.stringify(progress));
+  });
+}
+</script>
+{% endblock %}

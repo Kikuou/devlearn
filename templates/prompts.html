@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}プロンプト補助 | DevLearn{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">&#128172; プロンプト補助</h1>
+  <p class="page-desc">Claude Codeに渡す開発指示文のテンプレートです。コピーして使ってください。</p>
+</div>
+
+<div class="prompts-list">
+  {% for prompt in prompts %}
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      {% if prompt.lesson_id %}
+      <span class="prompt-lesson-badge">Step {{ prompt.lesson_id }}: {{ lesson_map.get(prompt.lesson_id, '') }}</span>
+      {% else %}
+      <span class="prompt-lesson-badge general">汎用</span>
+      {% endif %}
+    </div>
+    <h3 class="prompt-card-title">{{ prompt.goal }}</h3>
+    <p class="prompt-card-situation">{{ prompt.situation }}</p>
+    <div class="prompt-tags">
+      {% for tag in prompt.tags %}
+      <span class="prompt-tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    <a href="/prompts/{{ prompt.id }}" class="btn btn-outline btn-sm">プロンプトを見る &rarr;</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
